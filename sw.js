@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chef-amit-food-library-v17-single-row-20261209';
+const CACHE_NAME = 'chef-amit-food-library-v17-github-zoom-fix-20261210';
 const ASSETS = [
   './',
   './index.html',
