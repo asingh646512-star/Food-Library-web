@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "Com.foodlibrary.chefamit",
+      "sha256_cert_fingerprints": [
+        "5E:6D:89:D9:95:CC:18:86:98:AA:4C:B4:62:B4:17:43:16:89:11:46:83:1F:25:AF:02:24:69:1B:9B:4B:3F:F0"
+      ]
+    }
+  }
+]
