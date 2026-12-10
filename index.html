@@ -760,6 +760,9 @@
 
     const fbApp = initializeApp(firebaseConfig);
     const auth = getAuth(fbApp);
+    // Only this Firebase Authentication UID may access recipe administration.
+    // Firestore Security Rules independently enforce this permission.
+    const ADMIN_UID = '6L0uaSDyYThuOK4VFsg6WWZZNOB2';
     const db = getFirestore(fbApp);
 
     const PREFS_KEY = 'chef_amit_user_prefs_v1';
@@ -1033,6 +1036,7 @@
       const navGrid = document.getElementById('bottom-nav-grid');
       const importLbl = document.getElementById('lbl-import-json');
       const adminBtn = document.getElementById('btn-admin-auth');
+      const isReviewer = !!auth.currentUser && !state.isAdmin;
 
       if (state.isAdmin) {
         addBtn.classList.remove('hidden');
@@ -1045,7 +1049,9 @@
         navGrid.classList.remove('grid-cols-5');
         navGrid.classList.add('grid-cols-4');
         importLbl.classList.add('hidden');
-        adminBtn.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-[#F5B014]"></i><span>Admin</span>`;
+        adminBtn.innerHTML = isReviewer
+          ? `<i data-lucide="log-out" class="w-3.5 h-3.5 text-[#F5B014]"></i><span>Reviewer (Logout)</span>`
+          : `<i data-lucide="lock" class="w-3.5 h-3.5 text-[#F5B014]"></i><span>Admin</span>`;
       }
       lucide.createIcons();
     }
@@ -1926,7 +1932,7 @@
       });
 
       onAuthStateChanged(auth, (user) => {
-        state.isAdmin = !!user;
+        state.isAdmin = !!user && user.uid === ADMIN_UID;
         updateAdminUI();
         renderRecipes();
         if (!document.getElementById('modal-comments').classList.contains('hidden')) {
@@ -1935,9 +1941,9 @@
       });
 
       document.getElementById('btn-admin-auth').addEventListener('click', async () => {
-        if (state.isAdmin) {
+        if (auth.currentUser) {
           await signOut(auth);
-          showToast('Logged out of Admin mode');
+          showToast('Logged out');
         } else {
           document.getElementById('admin-login-error').classList.add('hidden');
           document.getElementById('form-admin-login').reset();
@@ -1959,9 +1965,13 @@
         btn.disabled = true;
         btn.textContent = 'Signing in...';
         try {
-          await signInWithEmailAndPassword(auth, email, pass);
+          const credential = await signInWithEmailAndPassword(auth, email, pass);
           document.getElementById('modal-admin-login').classList.add('hidden');
-          showToast('Admin mode active!');
+          if (credential.user.uid === ADMIN_UID) {
+            showToast('Admin mode active!');
+          } else {
+            showToast('Reviewer signed in (read-only access)');
+          }
         } catch (err) {
           errEl.textContent = 'Invalid email or password.';
           errEl.classList.remove('hidden');
