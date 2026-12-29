@@ -264,6 +264,20 @@
     }
 
   </style>
+<style id="fl-popup-scroll-lock-style">
+/* Lock only the page behind a popup. The dialog remains independently scrollable. */
+html.fl-popup-locked{overflow:hidden!important;overscroll-behavior:none!important}
+html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!important;left:var(--fl-popup-x)!important;right:auto!important;bottom:auto!important;width:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+:is(#modal-view,#modal-form,#modal-confirm,#modal-admin-login,#modal-daily,#chef-about-overlay,#chef-tools-modal,#chef12-modal,#modal-comments){overscroll-behavior:contain}
+:is(#modal-view,#modal-form,#modal-daily,#chef-about-overlay,#chef-tools-modal,#chef12-modal)>div:first-child{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#modal-view>div:first-child,#modal-daily>div:first-child{max-height:90vh;max-height:90dvh}
+#modal-form>div:first-child,#chef-tools-modal>div:first-child,#chef12-modal>div:first-child{max-height:92vh;max-height:92dvh}
+#chef-about-overlay>div:first-child,#modal-comments>div:first-child{max-height:88vh;max-height:88dvh}
+:is(#modal-confirm,#modal-admin-login)>div:first-child{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+#modal-comments>div:first-child{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#modal-comments #comments-list{min-height:0;overscroll-behavior:contain}
+#modal-comments form,#modal-comments>div:first-child>div:first-child{flex-shrink:0}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0A1931] text-[#F1F5F9] pb-32">
   <!-- Brand splash / loading screen, always dismissible even if cloud connection is unavailable. -->
@@ -2554,5 +2568,54 @@
     });
   </script>
   <script src="./chef-app-updates.js" defer></script>
+<script id="fl-popup-scroll-lock-script">
+(function(){
+  'use strict';
+  const root=document.documentElement;
+  const known=['modal-view','modal-comments','modal-form','modal-confirm','modal-admin-login','modal-daily','chef-about-overlay','chef-tools-modal','chef12-modal'];
+  const selector='[aria-modal="true"],[role="dialog"],dialog[open],[id*="modal" i],[id*="overlay" i],[id*="lightbox" i],[id*="viewer" i]';
+  let scroll=null;
+  function visible(el){
+    if(!el||el.hidden||el.classList.contains('hidden')||el.getAttribute('aria-hidden')==='true')return false;
+    const css=getComputedStyle(el);
+    return css.display!=='none'&&css.visibility!=='hidden'&&css.visibility!=='collapse'&&el.getClientRects().length>0;
+  }
+  function isExtraPopup(el){
+    if(!visible(el))return false;
+    if(el.tagName==='DIALOG'&&el.open)return true;
+    const css=getComputedStyle(el);
+    if(css.position!=='fixed'||css.pointerEvents==='none'||Number(css.opacity)===0)return false;
+    const rect=el.getBoundingClientRect();
+    return rect.top<=8&&rect.left<=8&&rect.right>=innerWidth-8&&rect.bottom>=innerHeight-8;
+  }
+  function hasPopup(){
+    if(known.some(id=>visible(document.getElementById(id))))return true;
+    // Also detect full-screen overlays created by other feature scripts after startup.
+    return [...new Set([...document.body.children,...document.querySelectorAll(selector)])].some(isExtraPopup);
+  }
+  function sync(){
+    if(hasPopup()){
+      if(scroll)return;
+      scroll={x:window.scrollX,y:window.scrollY};
+      root.style.setProperty('--fl-popup-x',-scroll.x+'px');
+      root.style.setProperty('--fl-popup-y',-scroll.y+'px');
+      root.classList.add('fl-popup-locked');
+    }else if(scroll){
+      const old=scroll;scroll=null;
+      root.classList.remove('fl-popup-locked');
+      root.style.removeProperty('--fl-popup-x');
+      root.style.removeProperty('--fl-popup-y');
+      window.scrollTo({left:old.x,top:old.y,behavior:'instant'});
+    }
+  }
+  const observer=new MutationObserver(sync);
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','open','aria-hidden','aria-modal']});
+  window.addEventListener('resize',sync,{passive:true});
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('load',sync,{once:true});
+  document.addEventListener('transitionend',sync,true);
+  sync();
+})();
+</script>
 </body>
 </html>
