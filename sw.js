@@ -1,6 +1,6 @@
-const CACHE_NAME = 'chef-amit-food-library-plum-20270102-v3';
+const CACHE_NAME = 'chef-amit-food-library-plum-20270102-v5';
 const ASSETS = [
-  './plum.js','./plum.png','./plum.css',
+  './pantry-a.webp','./pantry-b.webp','./tikka0.webp','./plum.js','./plum.webp','./plum.css',
   './',
   './index.html',
   './recipe-autofill.js',
