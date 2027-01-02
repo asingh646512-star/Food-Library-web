@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0A1931" />
+    <meta name="theme-color" content="#18090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Food Library" />
@@ -16,8 +16,8 @@
   <style>
     body {
       font-family: Georgia, 'Times New Roman', serif;
-      background-color: #0A1931;
-      color: #F1F5F9;
+      background-color: #18090F;
+      color: #F9F3F1;
     }
     .font-serif-display {
       font-family: Georgia, 'Times New Roman', serif;
@@ -25,28 +25,28 @@
     /* Screenshot-inspired traditional serif for all text, including native form fields. */
     button, input, select, textarea { font-family: Georgia, 'Times New Roman', serif; }
     select option {
-      background-color: #0D1D38;
-      color: #F1F5F9;
+      background-color: #360F1B;
+      color: #F9F3F1;
     }
     /* V17: six recipe action buttons stay in one swipeable horizontal line. */
-    .chef-card-actions { display:flex; flex-flow:row nowrap; align-items:stretch; gap:8px; width:100%; min-width:0; max-width:100%; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#c99b38 #142746; padding:3px 1px 10px; }
+    .chef-card-actions { display:flex; flex-flow:row nowrap; align-items:stretch; gap:8px; width:100%; min-width:0; max-width:100%; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#c99b38 #441724; padding:3px 1px 10px; }
     .chef-card-actions::-webkit-scrollbar { height:5px; }
-    .chef-card-actions::-webkit-scrollbar-track { background:#142746; border-radius:9px; }
+    .chef-card-actions::-webkit-scrollbar-track { background:#441724; border-radius:9px; }
     .chef-card-actions::-webkit-scrollbar-thumb { background:#c99b38; border-radius:9px; }
     .chef-action { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:5px; width:auto; min-width:105px; min-height:40px; border-radius:10px; padding:8px 12px; font-size:11px; font-weight:750; line-height:1.1; white-space:nowrap; border:1px solid rgba(255,255,255,.14); color:white; text-align:center; scroll-snap-align:start; }
     .chef-action:focus-visible { outline:2px solid #fff; outline-offset:2px; }
     /* V9: admin-only six-dot touch drag handle, no arrow controls. */
-    .chef-drag-handle { display:flex; align-items:center; justify-content:center; width:42px; height:50px; border-radius:13px; border:1px solid rgba(245,176,20,.5); background:rgba(7,20,42,.93); color:#F5B014; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+    .chef-drag-handle { display:flex; align-items:center; justify-content:center; width:42px; height:50px; border-radius:13px; border:1px solid rgba(239,208,151,.5); background:rgba(7,20,42,.93); color:#EFD097; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
     .chef-drag-handle:active {cursor:grabbing;}
-    .chef-dragging {opacity:.42; outline:2px dashed #F5B014; outline-offset:-3px;}
-    .chef-card-over {outline:2px solid #F5B014;}
+    .chef-dragging {opacity:.42; outline:2px dashed #EFD097; outline-offset:-3px;}
+    .chef-card-over {outline:2px solid #EFD097;}
     /* Compact nutrition: all four icon + value items always remain on one line. */
     .chef-nutrition { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; align-items:center; width:100%; }
     .chef-nutri { min-width:0; padding:4px 2px; text-align:center; border:0; background:transparent; }
     .chef-nutri + .chef-nutri { border-left:1px solid rgba(155,175,205,.18); }
     .chef-nutri-title { font-size:9px; line-height:1.25; font-weight:700; color:var(--nutri-fg); display:flex; gap:2px; align-items:center; justify-content:center; white-space:nowrap; }
     .chef-nutri-title svg { flex-shrink:0; width:11px; height:11px; }
-    .chef-nutri-value { color:#F1F5F9; font-size:11px; line-height:1.35; font-weight:700; margin:2px 0 0; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .chef-nutri-value { color:#F9F3F1; font-size:11px; line-height:1.35; font-weight:700; margin:2px 0 0; white-space:nowrap; font-variant-numeric:tabular-nums; }
     @media (max-width:360px) { .chef-nutri-title { font-size:8px; } .chef-nutri-value { font-size:10px; } .chef-nutri { padding-inline:1px; } }
 
     /* V7 screenshot-style single-row search bar. This changes layout only. */
@@ -72,62 +72,62 @@
     }
     /* V5 premium, responsive app bar and recipe explorer. No recipe data is changed. */
     .chef-premium-header { border-bottom: 1px solid rgba(155,177,213,.18); }
-    .chef-brand-title { text-shadow: 0 1px 16px rgba(245,176,20,.14); }
+    .chef-brand-title { text-shadow: 0 1px 16px rgba(239,208,151,.14); }
     .chef-logo-button { transition: transform .18s ease; }
     .chef-logo-button:hover { transform: translateY(-2px); }
-    .chef-brand-logo { box-shadow: 0 0 0 3px rgba(245,176,20,.07), 0 8px 20px rgba(0,0,0,.32); }
-    .chef-logo-menu { background: linear-gradient(150deg,#1B3458 0%,#101E38 100%); box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.06); }
+    .chef-brand-logo { box-shadow: 0 0 0 3px rgba(239,208,151,.07), 0 8px 20px rgba(0,0,0,.32); }
+    .chef-logo-menu { background: linear-gradient(150deg,#551E2E 0%,#36121D 100%); box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.06); }
     .chef-menu-status { color:#B3F5D4; background:rgba(12,89,64,.28); border:1px solid rgba(74,222,128,.23); }
-    .chef-menu-action { color:#E7ECF5; background:rgba(255,255,255,.035); transition:background .15s ease,transform .15s ease; }
-    .chef-menu-action:hover, .chef-menu-action:focus-visible { background:rgba(245,176,20,.12); outline:1px solid rgba(245,176,20,.42); }
-    .chef-explore-panel { background:linear-gradient(128deg,#1A3356 0%,#112544 53%,#14203C 100%); border:1px solid rgba(96,125,167,.37); box-shadow:0 15px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.05); }
-    .chef-explore-panel::before { content:""; position:absolute; inset:0 0 auto auto; height:160px; width:240px; background:radial-gradient(ellipse at top right,rgba(245,176,20,.11),transparent 70%); pointer-events:none; }
+    .chef-menu-action { color:#F4EBE8; background:rgba(255,255,255,.035); transition:background .15s ease,transform .15s ease; }
+    .chef-menu-action:hover, .chef-menu-action:focus-visible { background:rgba(239,208,151,.12); outline:1px solid rgba(239,208,151,.42); }
+    .chef-explore-panel { background:linear-gradient(128deg,#531D2D 0%,#411421 53%,#3A1621 100%); border:1px solid rgba(96,125,167,.37); box-shadow:0 15px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.05); }
+    .chef-explore-panel::before { content:""; position:absolute; inset:0 0 auto auto; height:160px; width:240px; background:radial-gradient(ellipse at top right,rgba(239,208,151,.11),transparent 70%); pointer-events:none; }
     .chef-eyebrow { font-size:10px; font-weight:800; letter-spacing:.2em; color:#F8D078; }
-    .chef-field-label { display:block; color:#B3C6DF; font-size:10px; font-weight:800; letter-spacing:.13em; margin:0 0 8px 3px; }
+    .chef-field-label { display:block; color:#DDC0B5; font-size:10px; font-weight:800; letter-spacing:.13em; margin:0 0 8px 3px; }
     .chef-search-shell,.chef-select-shell { background:rgba(6,19,40,.7); border:1px solid rgba(119,151,193,.35); min-height:53px; transition:border-color .17s ease,box-shadow .17s ease; }
-    .chef-search-shell:focus-within,.chef-select-shell:focus-within { border-color:#F5B014; box-shadow:0 0 0 3px rgba(245,176,20,.13); }
+    .chef-search-shell:focus-within,.chef-select-shell:focus-within { border-color:#EFD097; box-shadow:0 0 0 3px rgba(239,208,151,.13); }
     .chef-search-shell input::-webkit-search-cancel-button { cursor:pointer; filter:invert(1); }
     .chef-voice-button { background:linear-gradient(140deg,#146C60,#09534C); border:1px solid rgba(99,238,205,.42); color:#E4FFF5; box-shadow:0 3px 10px rgba(0,0,0,.16); }
     .chef-voice-button:hover,.chef-voice-button:focus-visible { background:#127F6B; outline:2px solid rgba(110,231,183,.45); outline-offset:1px; }
     .chef-voice-button[aria-busy="true"] { background:#A45A11; }
-    .chef-quick-cat { border:1px solid rgba(122,151,191,.40); background:rgba(5,18,37,.55); color:#C4D2E4; padding:8px 12px; font-size:11px; font-weight:700; border-radius:9999px; white-space:nowrap; transition:.16s ease; }
-    .chef-quick-cat:hover { background:rgba(245,176,20,.1); border-color:rgba(245,176,20,.45); }
-    .chef-quick-cat[aria-pressed="true"] { background:#F5B014; border-color:#F5B014; color:#0A1931; box-shadow:0 3px 14px rgba(245,176,20,.15); }
+    .chef-quick-cat { border:1px solid rgba(122,151,191,.40); background:rgba(5,18,37,.55); color:#E2CDC6; padding:8px 12px; font-size:11px; font-weight:700; border-radius:9999px; white-space:nowrap; transition:.16s ease; }
+    .chef-quick-cat:hover { background:rgba(239,208,151,.1); border-color:rgba(239,208,151,.45); }
+    .chef-quick-cat[aria-pressed="true"] { background:#EFD097; border-color:#EFD097; color:#18090F; box-shadow:0 3px 14px rgba(239,208,151,.15); }
     .chef-quick-cat:focus-visible { outline:2px solid #F8D078; outline-offset:2px; }
-    .chef-secondary-button { background:rgba(7,21,43,.55); color:#E2E8F0; border:1px solid rgba(130,160,200,.30); transition:background .15s ease; }
-    .chef-secondary-button:hover { background:#294568; }
-    .chef-primary-button { background:linear-gradient(120deg,#F7C65B,#F5B014); color:#0A1931; transition:filter .15s ease; }
+    .chef-secondary-button { background:rgba(7,21,43,.55); color:#EFE6E3; border:1px solid rgba(130,160,200,.30); transition:background .15s ease; }
+    .chef-secondary-button:hover { background:#652C3D; }
+    .chef-primary-button { background:linear-gradient(120deg,#F7C65B,#EFD097); color:#18090F; transition:filter .15s ease; }
     .chef-primary-button:hover { filter:brightness(1.07); }
     @media (max-width:400px) { .chef-brand-title { font-size:17px; letter-spacing:0; } }
     @media (prefers-reduced-motion:reduce) { .chef-logo-button,.chef-menu-action,.chef-search-shell,.chef-select-shell,.chef-quick-cat { transition:none; } }
 
 
     /* V12 premium dashboard refresh — regular-flow tools never obscure recipe cards. */
-    .chef-premium-header{padding:17px 15px 18px;margin:-4px -4px 20px;border-radius:24px;background:linear-gradient(125deg,#142d50 0%,#0c1d38 64%,#182842 100%);border:1px solid rgba(244,188,70,.26);box-shadow:0 16px 40px #020c2066,inset 0 1px #ffffff13;position:relative;isolation:isolate}
-    .chef-premium-header::after{content:'';position:absolute;right:10%;top:0;width:32%;height:100%;background:radial-gradient(ellipse at 50% 0%,#f5b01418,transparent 70%);z-index:-1;pointer-events:none}
-    .chef-brand-logo{width:63px;height:63px;object-fit:cover;border:2px solid #f5b014;box-shadow:0 0 0 3px #f5b01420,0 11px 25px #0009}
-    .chef-brand-title{font-family:Georgia,serif;font-size:clamp(18px,4.3vw,27px);line-height:1.12;letter-spacing:.02em;background:linear-gradient(120deg,#ffe8a4,#f5b014 75%);color:#f5b014}
+    .chef-premium-header{padding:17px 15px 18px;margin:-4px -4px 20px;border-radius:24px;background:linear-gradient(125deg,#4D1727 0%,#360E1A 64%,#401A25 100%);border:1px solid rgba(244,188,70,.26);box-shadow:0 16px 40px #1C060D66,inset 0 1px #ffffff13;position:relative;isolation:isolate}
+    .chef-premium-header::after{content:'';position:absolute;right:10%;top:0;width:32%;height:100%;background:radial-gradient(ellipse at 50% 0%,#EFD09718,transparent 70%);z-index:-1;pointer-events:none}
+    .chef-brand-logo{width:63px;height:63px;object-fit:cover;border:2px solid #EFD097;box-shadow:0 0 0 3px #EFD09720,0 11px 25px #0009}
+    .chef-brand-title{font-family:Georgia,serif;font-size:clamp(18px,4.3vw,27px);line-height:1.12;letter-spacing:.02em;background:linear-gradient(120deg,#ffe8a4,#EFD097 75%);color:#EFD097}
     .chef-header-kicker{display:block;color:#c89e54;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.21em;text-transform:uppercase;margin-bottom:5px}
-    .chef-header-subline{font:400 11px/1.45 system-ui,sans-serif;color:#bbcbe0;margin-top:8px}
-    .chef-veg-control{background:#071a32a6;border:1px solid #ffffff21;padding:8px;border-radius:12px}
-    .chef-explore-panel{border-radius:23px;background:linear-gradient(145deg,#183354,#102442 70%,#152741);box-shadow:0 14px 42px #02091755,inset 0 1px #ffffff0d}
+    .chef-header-subline{font:400 11px/1.45 system-ui,sans-serif;color:#DEC6BD;margin-top:8px}
+    .chef-veg-control{background:#2F0A15a6;border:1px solid #ffffff21;padding:8px;border-radius:12px}
+    .chef-explore-panel{border-radius:23px;background:linear-gradient(145deg,#511B2B,#401220 70%,#3F1723);box-shadow:0 14px 42px #14040955,inset 0 1px #ffffff0d}
     .chef-explore-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
     .chef-explore-heading strong{color:#f8cf72;font-size:16px;letter-spacing:.02em}
-    .chef-explore-heading span{color:#99adc8;font:500 11px/1.4 system-ui,sans-serif}
+    .chef-explore-heading span{color:#C6A79B;font:500 11px/1.4 system-ui,sans-serif}
     .chef-quick-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
-    .chef-quick-tool-card{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:12px 14px;border-radius:17px;text-align:left;background:linear-gradient(130deg,#1b3655,#122643);border:1px solid #3e5673;color:#f7e7b9;box-shadow:inset 0 1px #ffffff13,0 6px 18px #02091633;cursor:pointer;transition:transform .18s,border-color .18s}
-    .chef-quick-tool-card:hover,.chef-quick-tool-card:focus-visible{border-color:#f5b014;transform:translateY(-1px);outline:none}
-    .chef-quick-tool-icon{width:40px;height:40px;display:grid;place-items:center;background:#f5b01418;border:1px solid #f5b01452;border-radius:13px;font-size:21px;flex-shrink:0}
+    .chef-quick-tool-card{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:12px 14px;border-radius:17px;text-align:left;background:linear-gradient(130deg,#521E2D,#411421);border:1px solid #70414F;color:#f7e7b9;box-shadow:inset 0 1px #ffffff13,0 6px 18px #14040933;cursor:pointer;transition:transform .18s,border-color .18s}
+    .chef-quick-tool-card:hover,.chef-quick-tool-card:focus-visible{border-color:#EFD097;transform:translateY(-1px);outline:none}
+    .chef-quick-tool-icon{width:40px;height:40px;display:grid;place-items:center;background:#EFD09718;border:1px solid #EFD09752;border-radius:13px;font-size:21px;flex-shrink:0}
     .chef-quick-tool-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
     .chef-quick-tool-copy b{font:700 14px/1.3 system-ui,sans-serif;color:#fff;white-space:normal}
-    .chef-quick-tool-copy small{font:400 10px/1.4 system-ui,sans-serif;color:#b6c6d9}
+    .chef-quick-tool-copy small{font:400 10px/1.4 system-ui,sans-serif;color:#D7C0B8}
     #chef12-launch,#chef-tools-launch{position:static!important;bottom:auto!important;right:auto!important;z-index:auto!important;box-shadow:none!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;white-space:normal}
     @media(max-width:460px){.chef-premium-header{padding:15px 11px;gap:9px}.chef-brand-logo{width:52px;height:52px}.chef-header-kicker{font-size:8px;letter-spacing:.12em}.chef-header-subline{font-size:10px}.chef-veg-control{padding:6px}.chef-quick-tool-card{min-height:73px;padding:10px;gap:8px}.chef-quick-tool-icon{width:34px;height:34px;font-size:18px}.chef-quick-tool-copy b{font-size:12px}.chef-quick-tool-copy small{font-size:9px}}
     @media(max-width:340px){.chef-quick-tools{gap:6px}.chef-quick-tool-card{padding:8px;gap:6px}}
     @media(prefers-reduced-motion:reduce){.chef-quick-tool-card{transition:none}}
 
     /* V12 targeted screenshot fixes: preserve original navy layout. */
-    .chef-brand-title { background:none !important; background-image:none !important; color:#F5B014 !important; -webkit-text-fill-color:#F5B014 !important; }
+    .chef-brand-title { background:none !important; background-image:none !important; color:#EFD097 !important; -webkit-text-fill-color:#EFD097 !important; }
     .chef-premium-header { position:relative; z-index:1000; }
     #chef-logo-menu-wrap { position:relative; z-index:1001; }
     #logo-actions-menu { z-index:1100 !important; }
@@ -136,7 +136,7 @@
     @media print { #modal-view { position:static !important; } nav { display:none !important; } }
 
     /* Brand experience: splash/loading and chef profile; isolated from recipe UI. */
-    #chef-brand-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#182f52 0%,#0A1931 66%);padding:24px;transition:opacity .35s ease,visibility .35s ease}
+    #chef-brand-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#4F1B2A 0%,#18090F 66%);padding:24px;transition:opacity .35s ease,visibility .35s ease}
     #chef-brand-splash.chef-splash-dismissed{opacity:0;visibility:hidden;pointer-events:none}
     .chef-splash-content{text-align:center;max-width:360px;width:100%;display:flex;align-items:center;flex-direction:column;gap:13px}
     /* The uploaded photo logo already contains its own circular gold border.
@@ -145,19 +145,19 @@
     .chef-splash-logo{display:block;width:min(67vw,244px);height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;border:0;border-radius:0;max-width:244px;flex:none;filter:drop-shadow(0 12px 25px rgba(0,0,0,.28));}
     .chef-splash-content::before{content:none!important;display:none!important;}
     @media(max-width:380px){.chef-splash-logo{width:min(65vw,224px)}.chef-splash-content{gap:11px}}
-    .chef-splash-title{font-size:clamp(22px,6vw,30px);color:#F5B014;font-weight:800;letter-spacing:.07em;line-height:1.2;margin:0}
-    .chef-splash-subtitle{font-size:14px;color:#C0CDE0;margin:0}
-    .chef-splash-progress{height:5px;width:180px;overflow:hidden;border-radius:9px;background:#31496d;margin-top:12px}
-    .chef-splash-progress::before{content:"";display:block;height:100%;width:38%;background:#F5B014;border-radius:9px;animation:chef-splash-loading 1.2s ease-in-out infinite alternate}
+    .chef-splash-title{font-size:clamp(22px,6vw,30px);color:#EFD097;font-weight:800;letter-spacing:.07em;line-height:1.2;margin:0}
+    .chef-splash-subtitle{font-size:14px;color:#DEC9C2;margin:0}
+    .chef-splash-progress{height:5px;width:180px;overflow:hidden;border-radius:9px;background:#6A3444;margin-top:12px}
+    .chef-splash-progress::before{content:"";display:block;height:100%;width:38%;background:#EFD097;border-radius:9px;animation:chef-splash-loading 1.2s ease-in-out infinite alternate}
     @keyframes chef-splash-loading{from{transform:translateX(0)}to{transform:translateX(115%)}}
-    .chef-splash-skip{color:#D4DEF0;border:1px solid #526785;padding:7px 20px;border-radius:22px;margin-top:8px;background:transparent;font-size:13px}
+    .chef-splash-skip{color:#EFDCD5;border:1px solid #825562;padding:7px 20px;border-radius:22px;margin-top:8px;background:transparent;font-size:13px}
     #chef-about-overlay{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,8,20,.84)}
     #chef-about-overlay.chef-about-open{display:flex}
-    .chef-about-card{width:min(100%,450px);max-height:88vh;overflow-y:auto;border-radius:25px;background:linear-gradient(160deg,#1c3558,#0c1b32);border:1px solid #64738a;box-shadow:0 22px 70px #0008;padding:24px;text-align:center;position:relative;color:#f1f5f9}
-    .chef-about-logo{display:block;margin:10px auto 20px;width:min(60%,220px);aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:0 0 35px #f5b01418}
-    .chef-about-close{position:absolute;right:13px;top:12px;border:1px solid #596d86;border-radius:999px;background:#132844;color:white;width:38px;height:38px;font-size:24px;line-height:1}
-    .chef-about-name{font-size:24px;font-weight:800;color:#F5B014;line-height:1.25;margin:0 0 10px}
-    .chef-about-desc{color:#c1d0e5;font-size:14px;line-height:1.7;margin:12px 0}
+    .chef-about-card{width:min(100%,450px);max-height:88vh;overflow-y:auto;border-radius:25px;background:linear-gradient(160deg,#551F2F,#300E18);border:1px solid #886670;box-shadow:0 22px 70px #0008;padding:24px;text-align:center;position:relative;color:#F9F3F1}
+    .chef-about-logo{display:block;margin:10px auto 20px;width:min(60%,220px);aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:0 0 35px #EFD09718}
+    .chef-about-close{position:absolute;right:13px;top:12px;border:1px solid #845B67;border-radius:999px;background:#421522;color:white;width:38px;height:38px;font-size:24px;line-height:1}
+    .chef-about-name{font-size:24px;font-weight:800;color:#EFD097;line-height:1.25;margin:0 0 10px}
+    .chef-about-desc{color:#E3CBC3;font-size:14px;line-height:1.7;margin:12px 0}
     @media(prefers-reduced-motion:reduce){.chef-splash-progress::before{animation:none}#chef-brand-splash{transition:none}}
   
     /* Video issue fix: dialogs must layer above elevated brand header and bottom navigation. */
@@ -214,7 +214,7 @@
       #recipe-grid { gap:12px !important; }
     }
     .chef-shopping-more { position:relative; min-width:0; }
-    .chef-shopping-more summary { display:inline-flex; align-items:center; gap:5px; cursor:pointer; list-style:none; border-radius:10px; border:1px solid rgba(130,160,200,.3); color:#d8e5f4; background:#0b1b34; padding:8px 11px; font:600 11px/1.3 system-ui,sans-serif; }
+    .chef-shopping-more summary { display:inline-flex; align-items:center; gap:5px; cursor:pointer; list-style:none; border-radius:10px; border:1px solid rgba(130,160,200,.3); color:#F3E0D9; background:#320D18; padding:8px 11px; font:600 11px/1.3 system-ui,sans-serif; }
     .chef-shopping-more summary::-webkit-details-marker { display:none; }
     .chef-shopping-more[open] .chef-shopping-extra { margin-top:7px; }
     .chef-shopping-extra button { font-size:11px; }
@@ -229,18 +229,18 @@
     .chef-category-panel { min-width:0; margin-bottom:10px; }
     .chef-category-header { display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 10px; }
     .chef-category-header h2 { margin:1px 0 0; font:700 clamp(17px,3vw,21px)/1.15 Georgia,serif; color:#f8d078; }
-    .chef-category-kicker { font:800 9px/1.3 system-ui,sans-serif; letter-spacing:.1em; color:#98adc9; }
-    #btn-view-all-categories { flex-shrink:0; display:flex;align-items:center;gap:3px;border:0;background:transparent;color:#f5b014;font:700 12px/1.4 system-ui,sans-serif; padding:7px 0; }
+    .chef-category-kicker { font:800 9px/1.3 system-ui,sans-serif; letter-spacing:.1em; color:#C7A69A; }
+    #btn-view-all-categories { flex-shrink:0; display:flex;align-items:center;gap:3px;border:0;background:transparent;color:#EFD097;font:700 12px/1.4 system-ui,sans-serif; padding:7px 0; }
     #btn-view-all-categories:hover { color:#ffe0a0; }
     .chef-category-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-    .chef-category-card { position:relative;min-width:0;min-height:150px;aspect-ratio:3/3.6;display:block;isolation:isolate;overflow:hidden;text-align:left;border-radius:16px;background:linear-gradient(140deg,#36526e,#102442 75%);border:1px solid #496583;box-shadow:0 7px 18px #0004; }
-    .chef-category-card:hover,.chef-category-card:focus-visible,.chef-category-card.is-active { border-color:#f5b014; outline:1px solid #f5b014aa; }
+    .chef-category-card { position:relative;min-width:0;min-height:150px;aspect-ratio:3/3.6;display:block;isolation:isolate;overflow:hidden;text-align:left;border-radius:16px;background:linear-gradient(140deg,#6B3948,#401220 75%);border:1px solid #804C5B;box-shadow:0 7px 18px #0004; }
+    .chef-category-card:hover,.chef-category-card:focus-visible,.chef-category-card.is-active { border-color:#EFD097; outline:1px solid #EFD097aa; }
     .chef-cat-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
-    .chef-cat-placeholder { position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,6vw,70px);background:radial-gradient(circle at 50% 33%,#466582 0,#1a3556 56%,#0d1d38 100%); }
+    .chef-cat-placeholder { position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,6vw,70px);background:radial-gradient(circle at 50% 33%,#7F4959 0,#531D2D 56%,#360F1B 100%); }
     .chef-cat-shade { position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,10,25,.86) 100%); }
     .chef-cat-label { position:absolute;left:0;bottom:0;right:0;display:flex;flex-direction:column;gap:2px;padding:9px 10px;color:#fff; }
     .chef-cat-label strong { font:800 clamp(12px,1.8vw,15px)/1.3 system-ui,sans-serif; }
-    .chef-cat-label small { font:600 10px/1.3 system-ui,sans-serif;color:#cedbea; }
+    .chef-cat-label small { font:600 10px/1.3 system-ui,sans-serif;color:#E9D6CF; }
     .chef-compact-filters { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:5px 0 15px; }
     .chef-compact-filters .chef-select-shell { min-height:40px;border-radius:11px; }
     .chef-compact-filters select { min-width:0;font-size:12px;padding:11px 29px 11px 35px;white-space:nowrap;text-overflow:ellipsis; }
@@ -278,15 +278,58 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 #modal-comments #comments-list{min-height:0;overscroll-behavior:contain}
 #modal-comments form,#modal-comments>div:first-child>div:first-child{flex-shrink:0}
 </style>
+<style id="royal-theme">/* Royal Burgundy • Champagne Gold */
+:root{--champagne:#efd097;--cream:#fff6e8;--rim:#ecc78b40}
+html,body{background:#18090f!important;color:var(--cream)}
+body{background:radial-gradient(ellipse at top,#471322,transparent 680px),#18090f!important}
+body .chef-premium-header{background:linear-gradient(112deg,#521527,#260b14)!important;border-color:var(--rim);box-shadow:0 8px 24px #10030942}
+body .chef-brand-title{color:var(--cream)!important;-webkit-text-fill-color:var(--cream)!important;font:600 clamp(20px,5.6vw,31px)/1.15 Georgia,serif!important;text-transform:none;letter-spacing:-.02em!important}
+body nav[aria-label="Bottom navigation"]{bottom:calc(8px + env(safe-area-inset-bottom));margin:auto;width:calc(100% - 16px);max-width:528px;border:1px solid var(--rim);border-radius:22px;background:#210b13fa;box-shadow:0 6px 30px #0c0209b0}
+#bottom-add>div{background:linear-gradient(130deg,#fff0bf,#d6a661)}
+#recipe-grid>article[data-recipe-card]{min-width:0;border-width:1px;border-radius:22px!important;background:linear-gradient(150deg,#60172c,#350e1b 69%,#290913);box-shadow:0 12px 26px #10030a55;container-type:inline-size}
+#recipe-grid .fl-hero{height:clamp(220px,76cqw,390px);background:#410f20}
+.fl-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 61%,#400f200f 70%,#410f20 100%);pointer-events:none}
+.fl-hero .btn-view,.fl-hero .btn-fav{z-index:1;background:#17080ec9;color:var(--cream);border:1px solid #fff2ce55;backdrop-filter:blur(9px);min-height:38px}
+.fl-hero .btn-view{top:12px;bottom:auto}
+.fl-hero .btn-fav{width:40px;height:40px}
+#recipe-grid .fl-body{padding:0 4.4% 14px;background:linear-gradient(#410f20,#310c18 60%,#250a12);gap:10px}
+.fl-category{position:relative;margin-top:-17px;color:var(--champagne);font:700 10px/1.5 system-ui;letter-spacing:.17em;text-transform:uppercase;overflow-wrap:anywhere}
+.fl-category:before{content:"";display:inline-block;width:24px;height:1px;background:currentColor;vertical-align:middle;margin-right:9px}
+.fl-body h3{font:500 clamp(25px,8cqw,36px)/1.1 Georgia,serif;color:var(--cream);letter-spacing:-.025em;overflow-wrap:anywhere}
+.fl-body .fl-meta{color:#f6dfd7;font-size:13px;padding-bottom:5px}
+.fl-meta svg,.fl-social svg,.chef-nutri-title svg{color:var(--champagne)}
+body .chef-nutrition{padding:11px 0;border:1px solid #edc58b29;border-radius:15px;background:linear-gradient(115deg,#fff3d913,#fff3d907)}
+body .chef-nutri{display:flex;flex-direction:column;padding:0;position:relative}
+body .chef-nutri+.chef-nutri{border-color:var(--rim)}
+body .chef-nutri-title{color:#ead4cd;font:500 11px/1.4 system-ui;order:2}
+body .chef-nutri-title svg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:17px;height:17px}
+body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20px 0 0;color:var(--cream);white-space:normal;overflow-wrap:anywhere}
+.fl-social{display:flex;justify-content:space-between;align-items:center;gap:3px;flex-wrap:wrap}
+#recipe-grid .fl-social button,#recipe-grid .chef-action{background:transparent;border:none;display:flex;align-items:center;gap:5px;padding:0 2px!important;min-width:0;min-height:40px!important;font:600 12px/1.2 system-ui!important;color:#f7e5d7}
+#recipe-grid .fl-social svg{width:16px;height:16px}
+#recipe-grid .chef-card-actions{gap:4px!important;overflow:visible;border-color:var(--rim);padding:11px 0 0}
+#recipe-grid .chef-action{flex:1;flex-direction:column;font-size:11px!important;color:var(--champagne)}
+#recipe-grid .chef-action svg{width:18px!important;height:18px!important}
+#recipe-grid .chef-action.btn-view{order:-1;flex:2.35;flex-direction:row;background:linear-gradient(110deg,#ffeabd,#e0b574);color:#34131a;border-radius:13px;min-height:46px!important;font-size:13px!important}
+#recipe-grid .btn-toggle-shop[aria-pressed=true]{background:#ffe9ba17}
+#recipe-grid button:active{opacity:.75}
+@container(max-width:340px){#recipe-grid .fl-social button{font-size:11px!important;gap:3px}#recipe-grid .chef-action.btn-view{font-size:12px!important}#recipe-grid .chef-action.btn-view svg{display:none}}
+#recipe-grid .chef-action.btn-toggle-shop{flex:1.35}
+#recipe-grid .chef-action.btn-view{flex:2.2}
+#recipe-grid .fl-hero img{object-fit:cover;width:100%;height:100%}
+#view-recipes .chef-search-shell,#view-recipes select{background:#280d17!important;border-color:var(--rim)!important;color:var(--cream)}
+#view-recipes #btn-voice-search:not(.listening){background:#602035;border-color:var(--rim);color:var(--champagne)}
+.fl-meta,#view-recipes select,.chef-search-input{font-family:system-ui,sans-serif}
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#0A1931] text-[#F1F5F9] pb-32">
+<body class="min-h-screen flex flex-col bg-[#18090F] text-[#F9F3F1] pb-32">
   <!-- Brand splash / loading screen, always dismissible even if cloud connection is unavailable. -->
   <div id="chef-brand-splash" role="status" aria-live="polite" aria-label="Food Library is loading">
     <div class="chef-splash-content">
       <img class="chef-splash-logo" src="./brand-logo.png" alt="Original Chef Amit logo" width="235" height="235" />
       <h2 class="chef-splash-title">FOOD LIBRARY</h2>
       <p class="chef-splash-subtitle">Authentic Recipes • Inspired Cooking</p>
-      <p class="chef-splash-subtitle" style="color:#F5B014;font-size:12px;letter-spacing:.12em;font-weight:700">BY CHEF AMIT</p>
+      <p class="chef-splash-subtitle" style="color:#EFD097;font-size:12px;letter-spacing:.12em;font-weight:700">BY CHEF AMIT</p>
       <div class="chef-splash-progress" aria-hidden="true"></div>
       <p id="chef-splash-message" class="chef-splash-subtitle">Loading your kitchen...</p>
       <button id="chef-splash-skip" type="button" class="chef-splash-skip">Enter Kitchen</button>
@@ -299,7 +342,7 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       <h2 id="chef-about-title" class="chef-about-name">FOOD LIBRARY</h2>
       <p class="chef-about-desc">Hello, I’m Chef Amit. Welcome to my kitchen! Here you can explore recipes, learn each step with confidence, and discover new cooking ideas.</p>
       <p class="chef-about-desc">From everyday favourites to restaurant-style dishes, my goal is to make cooking simple, enjoyable and full of flavour. Cook, save and share what you love!</p>
-      <p class="chef-about-desc" style="font-size:12px;color:#94a7c2">Smart &amp; Community Edition · V12</p>
+      <p class="chef-about-desc" style="font-size:12px;color:#C0A196">Smart &amp; Community Edition · V12</p>
     </div>
   </div>
 
@@ -308,15 +351,15 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
     <header class="chef-premium-header flex items-center justify-between gap-3 pb-4">
       <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 w-full">
         <div id="chef-logo-menu-wrap" class="relative shrink-0">
-          <button id="btn-logo-menu" type="button" aria-label="Open kitchen menu" aria-controls="logo-actions-menu" aria-expanded="false" class="chef-logo-button relative block rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B014] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A1931]" title="Open kitchen menu">
-            <img src="./brand-logo.png" alt="Original Chef Amit logo" class="chef-brand-logo w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-[#F5B014]/75 shadow-lg object-cover" />
+          <button id="btn-logo-menu" type="button" aria-label="Open kitchen menu" aria-controls="logo-actions-menu" aria-expanded="false" class="chef-logo-button relative block rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFD097] focus-visible:ring-offset-4 focus-visible:ring-offset-[#18090F]" title="Open kitchen menu">
+            <img src="./brand-logo.png" alt="Original Chef Amit logo" class="chef-brand-logo w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-[#EFD097]/75 shadow-lg object-cover" />
           </button>
-          <button id="btn-logo-controls" type="button" aria-label="Open app controls" aria-expanded="false" aria-controls="logo-actions-menu" class="chef-logo-chevron absolute -bottom-1 -right-2 rounded-full grid place-items-center w-7 h-7 bg-[#F5B014] text-[#0A1931] border-2 border-[#0A1931] shadow-lg" title="App controls"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
-          <div id="logo-actions-menu" class="chef-logo-menu hidden absolute left-0 top-full mt-3 z-[80] w-[min(312px,calc(100vw-32px))] p-3 rounded-2xl border border-[#3B5277] shadow-2xl" aria-label="Kitchen controls">
-            <div class="flex items-center justify-between gap-3 px-2 pb-2.5 mb-2 border-b border-[#29456D]">
+          <button id="btn-logo-controls" type="button" aria-label="Open app controls" aria-expanded="false" aria-controls="logo-actions-menu" class="chef-logo-chevron absolute -bottom-1 -right-2 rounded-full grid place-items-center w-7 h-7 bg-[#EFD097] text-[#18090F] border-2 border-[#18090F] shadow-lg" title="App controls"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+          <div id="logo-actions-menu" class="chef-logo-menu hidden absolute left-0 top-full mt-3 z-[80] w-[min(312px,calc(100vw-32px))] p-3 rounded-2xl border border-[#743E4E] shadow-2xl" aria-label="Kitchen controls">
+            <div class="flex items-center justify-between gap-3 px-2 pb-2.5 mb-2 border-b border-[#6A2C3E]">
               <div>
-                <p class="text-[10px] uppercase tracking-[0.2em] text-[#F5B014] font-bold">Your Kitchen</p>
-                <p class="text-sm text-[#EDF3FC] font-semibold">App controls</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#EFD097] font-bold">Your Kitchen</p>
+                <p class="text-sm text-[#FBF1EE] font-semibold">App controls</p>
               </div>
               <span id="sync-badge" class="chef-menu-status flex items-center gap-1.5 rounded-full text-[11px] font-bold px-2.5 py-1">
                 <span class="w-2 h-2 rounded-full bg-[#10B981]" aria-hidden="true"></span>
@@ -324,14 +367,14 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
               </span>
             </div>
             <div class="space-y-1.5">
-              <button id="btn-about-chef" type="button" class="chef-menu-action w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="user-round" class="w-4 h-4 text-[#F5B014]"></i><span>About Chef Amit</span></button>
+              <button id="btn-about-chef" type="button" class="chef-menu-action w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="user-round" class="w-4 h-4 text-[#EFD097]"></i><span>About Chef Amit</span></button>
               <button id="btn-export-json" type="button" class="chef-menu-action w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="download" class="w-4 h-4 text-[#F8CD61]"></i><span>Backup JSON</span></button>
               <label id="lbl-import-json" class="chef-menu-action hidden w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold cursor-pointer"><i data-lucide="upload" class="w-4 h-4 text-[#74E1C4]"></i><span>Restore JSON</span><input id="input-import-json" type="file" accept=".json,application/json" class="hidden" /></label>
-              <button id="btn-daily-publisher" type="button" class="chef-menu-action hidden w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#F5B014]"></i><span>Daily Recipe Publisher</span></button>
-              <button id="btn-install-app" type="button" class="chef-menu-action hidden w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="smartphone" class="w-4 h-4 text-[#F5B014]"></i><span>Install App</span></button>
-              <div class="border-t border-[#29456D] pt-2 mt-2 chef-menu-shopping">
-        <div class="relative border-t border-[#304566]/80 pt-3 space-y-3">
-          <div class="flex items-center gap-2 text-[#B4C5D8]"><i data-lucide="shopping-bag" class="w-4 h-4 text-[#F5B014]"></i><p id="selection-status" class="text-xs sm:text-sm">0 recipes selected for shopping list</p></div>
+              <button id="btn-daily-publisher" type="button" class="chef-menu-action hidden w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#EFD097]"></i><span>Daily Recipe Publisher</span></button>
+              <button id="btn-install-app" type="button" class="chef-menu-action hidden w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="smartphone" class="w-4 h-4 text-[#EFD097]"></i><span>Install App</span></button>
+              <div class="border-t border-[#6A2C3E] pt-2 mt-2 chef-menu-shopping">
+        <div class="relative border-t border-[#633341]/80 pt-3 space-y-3">
+          <div class="flex items-center gap-2 text-[#D6BEB6]"><i data-lucide="shopping-bag" class="w-4 h-4 text-[#EFD097]"></i><p id="selection-status" class="text-xs sm:text-sm">0 recipes selected for shopping list</p></div>
           <div class="chef-shopping-compact-actions flex items-center gap-2 flex-wrap">
             <button id="btn-open-shopping" class="chef-primary-button text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2"><i data-lucide="shopping-basket" class="w-4 h-4"></i>Shopping List <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
             <details class="chef-shopping-more">
@@ -344,20 +387,20 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
           </div>
         </div>
               </div>
-              <div class="border-t border-[#29456D] pt-2 mt-2">
-                <button id="btn-admin-auth" type="button" class="chef-menu-action w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="lock" class="w-4 h-4 text-[#F5B014]"></i><span id="btn-admin-label">Admin</span></button>
+              <div class="border-t border-[#6A2C3E] pt-2 mt-2">
+                <button id="btn-admin-auth" type="button" class="chef-menu-action w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="lock" class="w-4 h-4 text-[#EFD097]"></i><span id="btn-admin-label">Admin</span></button>
               </div>
             </div>
           </div>
         </div>
         <div class="min-w-0 flex-1">
           <span class="chef-header-kicker">Welcome to your kitchen</span>
-          <h1 class="font-serif-display chef-brand-title text-xl sm:text-3xl font-extrabold tracking-wide text-[#F5B014] uppercase leading-tight">FOOD LIBRARY</h1>
+          <h1 class="font-serif-display chef-brand-title text-xl sm:text-3xl font-extrabold tracking-wide text-[#EFD097] uppercase leading-tight">Food Library</h1>
           <p class="chef-header-subline">Your private recipe collection &amp; kitchen tools</p>
         </div>
         <label class="chef-veg-control ml-auto shrink-0 inline-flex items-center gap-1.5 cursor-pointer text-[11px] sm:text-xs font-semibold text-white">
           <input id="only-veg-toggle" type="checkbox" role="switch" class="peer sr-only" />
-          <span aria-hidden="true" class="relative h-5 w-9 rounded-full bg-[#284068] after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-[#047857] peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-[#F5B014]"></span>
+          <span aria-hidden="true" class="relative h-5 w-9 rounded-full bg-[#652B3C] after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-[#047857] peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-[#EFD097]"></span>
           <span>Only Veg</span>
         </label>
       </div>
@@ -369,8 +412,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       <div id="chef-search-top" class="chef-full-search" role="search" aria-label="Search recipes">
         <label for="search-input" class="sr-only">SEARCH RECIPES</label>
         <div class="chef-search-shell flex items-center gap-2 min-w-0 rounded-2xl px-3 py-1.5">
-          <i data-lucide="search" class="w-[18px] h-[18px] text-[#F5B014] shrink-0" aria-hidden="true"></i>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Search your recipes..." class="chef-search-input flex-1 min-w-0 bg-transparent text-sm text-white placeholder-[#8299B5] outline-none border-0 py-2.5" />
+          <i data-lucide="search" class="w-[18px] h-[18px] text-[#EFD097] shrink-0" aria-hidden="true"></i>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Search your recipes..." class="chef-search-input flex-1 min-w-0 bg-transparent text-sm text-white placeholder-[#B29185] outline-none border-0 py-2.5" />
           <button id="btn-voice-search" type="button" title="Speak recipe name (browser support required)" aria-label="Voice search" class="chef-voice-button shrink-0 rounded-xl px-3 py-2.5 flex items-center justify-center text-xs font-bold"><i data-lucide="mic" class="w-4 h-4"></i></button>
         </div>
       </div>
@@ -391,13 +434,13 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       <!-- Keep category / sorting controls usable without the old Discover Recipes card. -->
       <div class="chef-compact-filters" aria-label="Recipe filters">
         <div class="chef-select-shell relative rounded-xl flex items-center min-w-0">
-          <i data-lucide="layout-grid" class="chef-filter-icon absolute left-3 w-4 h-4 text-[#F5B014] pointer-events-none"></i>
+          <i data-lucide="layout-grid" class="chef-filter-icon absolute left-3 w-4 h-4 text-[#EFD097] pointer-events-none"></i>
           <label for="category-select" class="sr-only">Filter category</label>
           <select id="category-select" class="chef-filter-select w-full rounded-xl bg-transparent text-white text-sm font-medium appearance-none pl-10 pr-9 py-3 border-0 outline-none cursor-pointer"><option value="All">All Categories</option></select>
-          <i data-lucide="chevron-down" class="chef-select-chevron absolute right-3 w-4 h-4 text-[#93A9C5] pointer-events-none"></i>
+          <i data-lucide="chevron-down" class="chef-select-chevron absolute right-3 w-4 h-4 text-[#C2A196] pointer-events-none"></i>
         </div>
         <div class="chef-select-shell relative rounded-xl flex items-center min-w-0">
-          <i data-lucide="arrow-down-up" class="chef-filter-icon absolute left-3 w-4 h-4 text-[#F5B014] pointer-events-none"></i>
+          <i data-lucide="arrow-down-up" class="chef-filter-icon absolute left-3 w-4 h-4 text-[#EFD097] pointer-events-none"></i>
           <label for="sort-select" class="sr-only">Sort recipes</label>
           <select id="sort-select" class="chef-filter-select w-full rounded-xl bg-transparent text-white text-sm font-medium appearance-none pl-10 pr-9 py-3 border-0 outline-none cursor-pointer">
             <option value="newest">Newest First</option>
@@ -406,7 +449,7 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
             <option value="calories">Lowest Calories</option>
             <option value="title">Title A–Z</option>
           </select>
-          <i data-lucide="chevron-down" class="chef-select-chevron absolute right-3 w-4 h-4 text-[#93A9C5] pointer-events-none"></i>
+          <i data-lucide="chevron-down" class="chef-select-chevron absolute right-3 w-4 h-4 text-[#C2A196] pointer-events-none"></i>
         </div>
       </div>
 
@@ -416,51 +459,51 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       </div>
 
       <!-- Empty State -->
-      <div id="recipes-empty" class="hidden bg-[#112446] border border-dashed border-[#2C4775] rounded-2xl p-10 text-center space-y-3">
+      <div id="recipes-empty" class="hidden bg-[#431422] border border-dashed border-[#713043] rounded-2xl p-10 text-center space-y-3">
         <p id="empty-title" class="text-base font-bold text-white">No matching recipes found</p>
-        <p id="empty-subtitle" class="text-sm text-[#9FB0C7]">Try clearing your search or filters.</p>
+        <p id="empty-subtitle" class="text-sm text-[#C5ABA1]">Try clearing your search or filters.</p>
         <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <button id="btn-reset-filters" class="px-4 py-2 rounded-xl bg-[#F5B014] text-[#0A1931] text-sm font-bold">Reset Filters</button>
-          <button id="btn-seed-samples" class="hidden px-4 py-2 rounded-xl bg-[#182D52] hover:bg-[#213B68] border border-[#2C4775] text-white text-sm font-semibold">Load Sample Recipes</button>
+          <button id="btn-reset-filters" class="px-4 py-2 rounded-xl bg-[#EFD097] text-[#18090F] text-sm font-bold">Reset Filters</button>
+          <button id="btn-seed-samples" class="hidden px-4 py-2 rounded-xl bg-[#4F1B2A] hover:bg-[#642537] border border-[#713043] text-white text-sm font-semibold">Load Sample Recipes</button>
         </div>
       </div>
     </section>
 
     <!-- VIEW: SHOPPING LIST -->
     <section id="view-shopping" class="hidden space-y-5">
-      <div class="bg-[#112446] border border-[#21385E] rounded-2xl p-5 space-y-4 shadow-lg">
+      <div class="bg-[#431422] border border-[#5B2434] rounded-2xl p-5 space-y-4 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="font-serif-display text-xl font-bold text-[#F5B014]">Shopping List</h2>
-            <p id="shopping-summary" class="text-sm text-[#9FB0C7]">0 items remaining</p>
+            <h2 class="font-serif-display text-xl font-bold text-[#EFD097]">Shopping List</h2>
+            <p id="shopping-summary" class="text-sm text-[#C5ABA1]">0 items remaining</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-print-shopping" class="px-3.5 py-2 rounded-xl bg-[#155E75] text-white text-xs font-semibold transition">Print / PDF</button>
-            <button id="btn-copy-shopping" class="px-3.5 py-2 rounded-xl bg-[#182D52] hover:bg-[#213B68] border border-[#2C4775] text-white text-xs font-semibold transition">
+            <button id="btn-copy-shopping" class="px-3.5 py-2 rounded-xl bg-[#4F1B2A] hover:bg-[#642537] border border-[#713043] text-white text-xs font-semibold transition">
               Copy List
             </button>
-            <button id="btn-clear-checked" class="px-3.5 py-2 rounded-xl bg-[#182D52] hover:bg-[#213B68] border border-[#2C4775] text-white text-xs font-semibold transition">
+            <button id="btn-clear-checked" class="px-3.5 py-2 rounded-xl bg-[#4F1B2A] hover:bg-[#642537] border border-[#713043] text-white text-xs font-semibold transition">
               Clear Checked
             </button>
-            <button id="btn-back-recipes" class="px-3.5 py-2 rounded-xl bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] text-xs font-bold transition">
+            <button id="btn-back-recipes" class="px-3.5 py-2 rounded-xl bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] text-xs font-bold transition">
               &larr; Back to Recipes
             </button>
           </div>
         </div>
 
         <form id="form-add-custom-item" class="flex gap-2">
-          <input id="input-custom-item" type="text" placeholder="Add extra item (e.g., 1L Milk, Fresh Coriander)..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white placeholder-[#7C8EA8] focus:outline-none focus:ring-2 focus:ring-[#F5B014]/50" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] text-sm font-bold transition shrink-0">Add</button>
+          <input id="input-custom-item" type="text" placeholder="Add extra item (e.g., 1L Milk, Fresh Coriander)..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white placeholder-[#A6897E] focus:outline-none focus:ring-2 focus:ring-[#EFD097]/50" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] text-sm font-bold transition shrink-0">Add</button>
         </form>
 
-        <div id="shopping-grouped" class="hidden rounded-xl bg-[#0D1D38] border border-[#29436B] p-3.5 space-y-2" aria-live="polite"></div>
-        <ul id="shopping-list-items" class="divide-y divide-[#1E3559]">
+        <div id="shopping-grouped" class="hidden rounded-xl bg-[#360F1B] border border-[#682C3E] p-3.5 space-y-2" aria-live="polite"></div>
+        <ul id="shopping-list-items" class="divide-y divide-[#562131]">
           <!-- Rendered by JS -->
         </ul>
 
         <div id="shopping-empty" class="hidden py-10 text-center space-y-2">
           <p class="text-sm font-semibold text-white">Your shopping list is empty</p>
-          <p class="text-xs text-[#9FB0C7]">Select any recipe card ("+ Add to List") or add custom items above.</p>
+          <p class="text-xs text-[#C5ABA1]">Select any recipe card ("+ Add to List") or add custom items above.</p>
         </div>
       </div>
     </section>
@@ -468,20 +511,20 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
   <!-- VIEW RECIPE MODAL -->
   <div id="modal-view" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-[#112446] border border-[#2C4775] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="bg-[#431422] border border-[#713043] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div id="modal-view-content"></div>
     </div>
   </div>
 
   <!-- COMMENTS MODAL -->
   <div id="modal-comments" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-[#112446] border border-[#2C4775] rounded-2xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[#1E3559]">
+    <div class="bg-[#431422] border border-[#713043] rounded-2xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#562131]">
         <div>
-          <h2 id="comments-modal-title" class="font-serif-display text-lg font-bold text-[#F5B014]">Recipe Comments</h2>
-          <p id="comments-modal-subtitle" class="text-xs text-[#9FB0C7]">0 comments</p>
+          <h2 id="comments-modal-title" class="font-serif-display text-lg font-bold text-[#EFD097]">Recipe Comments</h2>
+          <p id="comments-modal-subtitle" class="text-xs text-[#C5ABA1]">0 comments</p>
         </div>
-        <button id="btn-close-comments" class="p-1.5 rounded-lg hover:bg-[#182D52] text-[#9FB0C7]">
+        <button id="btn-close-comments" class="p-1.5 rounded-lg hover:bg-[#4F1B2A] text-[#C5ABA1]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -490,11 +533,11 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
         <!-- Rendered by JS -->
       </div>
 
-      <form id="form-add-comment" class="p-4 border-t border-[#1E3559] bg-[#0D1D38] space-y-2.5">
-        <input id="input-comment-author" type="text" placeholder="Your name (optional, e.g., Rahul)" class="w-full px-3.5 py-2 rounded-xl bg-[#112446] border border-[#284068] text-xs text-white placeholder-[#7C8EA8] focus:outline-none focus:border-[#F5B014]" />
+      <form id="form-add-comment" class="p-4 border-t border-[#562131] bg-[#360F1B] space-y-2.5">
+        <input id="input-comment-author" type="text" placeholder="Your name (optional, e.g., Rahul)" class="w-full px-3.5 py-2 rounded-xl bg-[#431422] border border-[#652B3C] text-xs text-white placeholder-[#A6897E] focus:outline-none focus:border-[#EFD097]" />
         <div class="flex gap-2">
-          <input id="input-comment-text" type="text" required placeholder="Write a comment about this recipe..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#112446] border border-[#284068] text-sm text-white placeholder-[#7C8EA8] focus:outline-none focus:border-[#F5B014]" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] text-xs font-bold transition shrink-0">Post</button>
+          <input id="input-comment-text" type="text" required placeholder="Write a comment about this recipe..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#431422] border border-[#652B3C] text-sm text-white placeholder-[#A6897E] focus:outline-none focus:border-[#EFD097]" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] text-xs font-bold transition shrink-0">Post</button>
         </div>
       </form>
     </div>
@@ -502,10 +545,10 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
   <!-- ADD / EDIT RECIPE MODAL -->
   <div id="modal-form" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-[#112446] border border-[#2C4775] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-[#1E3559] pb-3">
-        <h2 id="form-title" class="font-serif-display text-xl font-bold text-[#F5B014]">Add New Recipe</h2>
-        <button id="btn-close-form" class="p-1.5 rounded-lg hover:bg-[#182D52] text-[#9FB0C7]">
+    <div class="bg-[#431422] border border-[#713043] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#562131] pb-3">
+        <h2 id="form-title" class="font-serif-display text-xl font-bold text-[#EFD097]">Add New Recipe</h2>
+        <button id="btn-close-form" class="p-1.5 rounded-lg hover:bg-[#4F1B2A] text-[#C5ABA1]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -514,18 +557,18 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
         <input type="hidden" id="field-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Recipe Title *</label>
-            <input id="field-title" type="text" required autocomplete="off" placeholder="e.g., Paneer Butter Masala" class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Recipe Title *</label>
+            <input id="field-title" type="text" required autocomplete="off" placeholder="e.g., Paneer Butter Masala" class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             <div class="mt-2 flex items-center flex-wrap gap-2">
-              <button type="button" id="btn-autofill-recipe" class="px-3 py-1.5 rounded-lg border border-[#F5B014]/60 text-[#F5B014] text-xs font-bold hover:bg-[#F5B014]/10">✨ Auto-Fill Free</button>
-              <span class="text-[11px] text-[#9FB0C7]">Free offline recipe draft from a dish name. Review ingredients, steps and estimated nutrition before saving. Photo/video search may use internet.</span>
+              <button type="button" id="btn-autofill-recipe" class="px-3 py-1.5 rounded-lg border border-[#EFD097]/60 text-[#EFD097] text-xs font-bold hover:bg-[#EFD097]/10">✨ Auto-Fill Free</button>
+              <span class="text-[11px] text-[#C5ABA1]">Free offline recipe draft from a dish name. Review ingredients, steps and estimated nutrition before saving. Photo/video search may use internet.</span>
             </div>
             <p id="autofill-status" role="status" aria-live="polite" class="text-xs text-[#FCD98C] mt-1 hidden"></p>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Category *</label>
-            <select id="field-category" class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]">
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Category *</label>
+            <select id="field-category" class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]">
               <option value="Cocktail/mocktail/beverages">Cocktail/mocktail/beverages</option>
               <option value="Soups">Soups</option>
               <option value="Starters">Starters</option>
@@ -538,8 +581,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Diet Type *</label>
-            <select id="field-diet-type" class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]">
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Diet Type *</label>
+            <select id="field-diet-type" class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]">
               <option value="veg">Veg</option>
               <option value="non-veg">Non-Veg</option>
             </select>
@@ -547,85 +590,85 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
           <div class="sm:col-span-2 grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Time (mins)</label>
-              <input id="field-time" type="number" min="1" value="30" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Time (mins)</label>
+              <input id="field-time" type="number" min="1" value="30" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Servings</label>
-              <input id="field-servings" type="number" min="1" value="2" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Servings</label>
+              <input id="field-servings" type="number" min="1" value="2" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
           </div>
 
           <div class="sm:col-span-2 grid grid-cols-4 gap-2">
             <div>
-              <label class="block text-xs font-semibold text-[#F5B014] mb-1">kcal</label>
-              <input id="field-kcal" type="number" min="0" value="350" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#EFD097] mb-1">kcal</label>
+              <input id="field-kcal" type="number" min="0" value="350" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Protein (g)</label>
-              <input id="field-protein" type="number" min="0" value="14" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Protein (g)</label>
+              <input id="field-protein" type="number" min="0" value="14" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Carbs (g)</label>
-              <input id="field-carbs" type="number" min="0" value="28" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Carbs (g)</label>
+              <input id="field-carbs" type="number" min="0" value="28" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Fat (g)</label>
-              <input id="field-fat" type="number" min="0" value="16" class="w-full px-3 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+              <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Fat (g)</label>
+              <input id="field-fat" type="number" min="0" value="16" class="w-full px-3 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
             </div>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Dish Photo (optional)</label>
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Dish Photo (optional)</label>
             <div class="flex items-center gap-3">
-              <input id="field-image-file" type="file" accept="image/*" class="text-xs text-[#9FB0C7] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#182D52] file:text-white hover:file:bg-[#213B68]" />
+              <input id="field-image-file" type="file" accept="image/*" class="text-xs text-[#C5ABA1] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#4F1B2A] file:text-white hover:file:bg-[#642537]" />
               <button type="button" id="btn-remove-photo" class="hidden text-xs text-[#F47286] hover:underline">Remove</button>
             </div>
             <input type="hidden" id="field-image-data" />
             <input type="hidden" id="field-image-credit" />
             <input type="hidden" id="field-image-source" />
-            <div id="auto-photo-box" class="hidden mt-3 border border-[#284068] rounded-xl p-2 bg-[#0D1D38]">
+            <div id="auto-photo-box" class="hidden mt-3 border border-[#652B3C] rounded-xl p-2 bg-[#360F1B]">
               <img id="auto-photo-preview" alt="Auto-selected food photo for review" class="max-h-44 w-full object-contain rounded-lg" />
-              <p class="mt-1.5 text-[11px] text-[#CBD5E1]">Check the photo matches your dish before saving.</p>
+              <p class="mt-1.5 text-[11px] text-[#E0D1CC]">Check the photo matches your dish before saving.</p>
               <a id="auto-photo-credit-link" class="text-[11px] text-[#FCD98C] underline break-words" target="_blank" rel="noopener noreferrer"></a>
             </div>
-            <p id="photo-search-status" role="status" aria-live="polite" class="text-[11px] text-[#9FB0C7] mt-2"></p>
+            <p id="photo-search-status" role="status" aria-live="polite" class="text-[11px] text-[#C5ABA1] mt-2"></p>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Recipe Video Link (auto YouTube search; exact video link can be pasted)</label>
-            <input id="field-video-url" type="url" placeholder="https://youtube.com/watch?v=... or https://youtu.be/..." class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white placeholder-[#7C8EA8] focus:outline-none focus:border-[#F5B014]" />
-            <p class="mt-1 text-[11px] text-[#9FB0C7]">Free auto link opens YouTube search results, not a chosen video. Paste a specific video URL if you want it to play here.</p>
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Recipe Video Link (auto YouTube search; exact video link can be pasted)</label>
+            <input id="field-video-url" type="url" placeholder="https://youtube.com/watch?v=... or https://youtu.be/..." class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white placeholder-[#A6897E] focus:outline-none focus:border-[#EFD097]" />
+            <p class="mt-1 text-[11px] text-[#C5ABA1]">Free auto link opens YouTube search results, not a chosen video. Paste a specific video URL if you want it to play here.</p>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Ingredients (one per line) *</label>
-            <textarea id="field-ingredients" rows="4" required placeholder="250 g paneer&#10;2 tbsp butter&#10;3 tomatoes&#10;1 large onion" class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]"></textarea>
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Ingredients (one per line) *</label>
+            <textarea id="field-ingredients" rows="4" required placeholder="250 g paneer&#10;2 tbsp butter&#10;3 tomatoes&#10;1 large onion" class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]"></textarea>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Cooking Steps (one per line) *</label>
-            <textarea id="field-steps" rows="4" required placeholder="Heat butter in a pan...&#10;Add pureed tomatoes and simmer..." class="w-full px-3.5 py-2 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]"></textarea>
+            <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Cooking Steps (one per line) *</label>
+            <textarea id="field-steps" rows="4" required placeholder="Heat butter in a pan...&#10;Add pureed tomatoes and simmer..." class="w-full px-3.5 py-2 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]"></textarea>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2.5 pt-3 border-t border-[#1E3559]">
-          <button type="button" id="btn-cancel-form" class="px-4 py-2 rounded-xl bg-[#182D52] border border-[#2C4775] text-white text-sm font-semibold">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] text-sm font-bold">Save Recipe</button>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-[#562131]">
+          <button type="button" id="btn-cancel-form" class="px-4 py-2 rounded-xl bg-[#4F1B2A] border border-[#713043] text-white text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] text-sm font-bold">Save Recipe</button>
         </div>
-      <label class="flex items-center gap-2 text-xs text-[#D9E5F5] mt-3"><input type="checkbox" id="field-queue-daily" class="accent-yellow-500" /> Queue for Daily Post (do not publish immediately)</label>
-            <p class="text-[11px] text-[#9FB0C7] mt-1">Use this only for new recipes. A deployed Firebase cloud scheduler publishes approved queue items.</p>
+      <label class="flex items-center gap-2 text-xs text-[#F4E1DA] mt-3"><input type="checkbox" id="field-queue-daily" class="accent-yellow-500" /> Queue for Daily Post (do not publish immediately)</label>
+            <p class="text-[11px] text-[#C5ABA1] mt-1">Use this only for new recipes. A deployed Firebase cloud scheduler publishes approved queue items.</p>
             </form>
     </div>
   </div>
 
   <!-- IN-PAGE CONFIRM MODAL -->
   <div id="modal-confirm" class="fixed inset-0 z-60 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#112446] border border-[#2C4775] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+    <div class="bg-[#431422] border border-[#713043] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
       <h3 id="confirm-title" class="text-base font-bold text-white">Confirm Delete</h3>
-      <p id="confirm-message" class="text-sm text-[#9FB0C7]"></p>
+      <p id="confirm-message" class="text-sm text-[#C5ABA1]"></p>
       <div class="flex justify-end gap-2">
-        <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl bg-[#182D52] border border-[#2C4775] text-white text-xs font-semibold">Cancel</button>
+        <button id="btn-confirm-cancel" class="px-4 py-2 rounded-xl bg-[#4F1B2A] border border-[#713043] text-white text-xs font-semibold">Cancel</button>
         <button id="btn-confirm-ok" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold">Delete</button>
       </div>
     </div>
@@ -633,27 +676,27 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
   <!-- ADMIN LOGIN MODAL -->
   <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#112446] border border-[#2C4775] rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-[#1E3559] flex items-center justify-between">
+    <div class="bg-[#431422] border border-[#713043] rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[#562131] flex items-center justify-between">
         <div>
-          <h2 class="font-serif-display text-lg font-bold text-[#F5B014]">Admin Login</h2>
-          <p class="text-xs text-[#9FB0C7]">Sign in to add, edit or delete recipes</p>
+          <h2 class="font-serif-display text-lg font-bold text-[#EFD097]">Admin Login</h2>
+          <p class="text-xs text-[#C5ABA1]">Sign in to add, edit or delete recipes</p>
         </div>
-        <button id="btn-close-admin" class="w-8 h-8 rounded-full bg-[#182D52] text-white flex items-center justify-center">
+        <button id="btn-close-admin" class="w-8 h-8 rounded-full bg-[#4F1B2A] text-white flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form id="form-admin-login" class="p-5 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Admin Email</label>
-          <input id="admin-email" type="email" required placeholder="chef@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+          <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Admin Email</label>
+          <input id="admin-email" type="email" required placeholder="chef@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#CBD5E1] mb-1">Password</label>
-          <input id="admin-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1D38] border border-[#284068] text-sm text-white focus:outline-none focus:border-[#F5B014]" />
+          <label class="block text-xs font-semibold text-[#E0D1CC] mb-1">Password</label>
+          <input id="admin-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#360F1B] border border-[#652B3C] text-sm text-white focus:outline-none focus:border-[#EFD097]" />
         </div>
         <p id="admin-login-error" class="hidden text-xs text-[#F47286] bg-[#2B1C2E] border border-[#6B2D3E] rounded-lg px-3 py-2"></p>
-        <button type="submit" id="btn-admin-submit" class="w-full py-2.5 rounded-xl bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] text-sm font-bold transition">
+        <button type="submit" id="btn-admin-submit" class="w-full py-2.5 rounded-xl bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] text-sm font-bold transition">
           Sign In as Admin
         </button>
       </form>
@@ -661,37 +704,37 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
   </div>
 
   <!-- BOTTOM 5-BUTTON NAVIGATION BAR -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0D1D38]/95 backdrop-blur-md border-t border-[#21385E]" aria-label="Bottom navigation">
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#360F1B]/95 backdrop-blur-md border-t border-[#5B2434]" aria-label="Bottom navigation">
     <div id="bottom-nav-grid" class="max-w-lg mx-auto px-2 py-2 grid grid-cols-4 items-end gap-1">
-      <button id="bottom-home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#F5B014] transition">
+      <button id="bottom-home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Home</span>
       </button>
 
-      <button id="bottom-favorites" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#9FB0C7] hover:text-white transition">
+      <button id="bottom-favorites" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition">
         <div class="relative">
           <i data-lucide="heart" class="w-5 h-5"></i>
-          <span id="fav-count-num" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#182D52] border border-[#2C4775] text-[10px] font-bold text-white flex items-center justify-center">2</span>
+          <span id="fav-count-num" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#4F1B2A] border border-[#713043] text-[10px] font-bold text-white flex items-center justify-center">2</span>
         </div>
         <span class="text-[11px] font-semibold">Favorites</span>
       </button>
 
       <button id="bottom-add" class="hidden flex flex-col items-center justify-center -mt-6 group">
-        <div class="w-14 h-14 rounded-full bg-[#F5B014] group-hover:bg-[#E09F0D] text-[#0A1931] shadow-lg shadow-[#F5B014]/25 border-4 border-[#0A1931] flex items-center justify-center transition transform group-hover:scale-105">
+        <div class="w-14 h-14 rounded-full bg-[#EFD097] group-hover:bg-[#E09F0D] text-[#18090F] shadow-lg shadow-[#EFD097]/25 border-4 border-[#18090F] flex items-center justify-center transition transform group-hover:scale-105">
           <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
         </div>
-        <span class="text-[11px] font-bold text-[#F5B014] mt-0.5">Add Recipe</span>
+        <span class="text-[11px] font-bold text-[#EFD097] mt-0.5">Add Recipe</span>
       </button>
 
-      <button id="bottom-search" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#9FB0C7] hover:text-white transition">
+      <button id="bottom-search" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition">
         <i data-lucide="search" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Search</span>
       </button>
 
-      <button id="bottom-shopping" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#9FB0C7] hover:text-white transition">
+      <button id="bottom-shopping" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition">
         <div class="relative">
           <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-          <span id="badge-shopping-count" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#F5B014] text-[10px] font-bold text-[#0A1931] flex items-center justify-center">7</span>
+          <span id="badge-shopping-count" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#EFD097] text-[10px] font-bold text-[#18090F] flex items-center justify-center">7</span>
         </div>
         <span class="text-[11px] font-semibold">Shopping</span>
       </button>
@@ -699,21 +742,21 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
   </nav>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-60 hidden bg-[#182D52] border border-[#F5B014]/50 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium">
+  <div id="toast" class="fixed bottom-5 right-5 z-60 hidden bg-[#4F1B2A] border border-[#EFD097]/50 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium">
     <span id="toast-text">Done!</span>
   </div>
 
   <!-- V9 daily publisher: pre-approved queue, backend schedule required. -->
   <div id="modal-daily" class="hidden fixed inset-0 z-[110] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Daily recipe publisher">
-    <div class="bg-[#112446] border border-[#35517C] rounded-2xl p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-center"><h2 class="text-lg font-bold text-[#F5B014]">Daily Recipe Publisher</h2><button type="button" id="btn-close-daily" aria-label="Close">✕</button></div>
-      <p class="text-xs text-[#CBD5E1]">Put completed recipes into the queue using Add Recipe → Queue for Daily Post. The cloud scheduler can publish 2 or 3 per day at 9:00 AM India time, even when the app is closed, after Firebase Functions deployment.</p>
+    <div class="bg-[#431422] border border-[#78394B] rounded-2xl p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-center"><h2 class="text-lg font-bold text-[#EFD097]">Daily Recipe Publisher</h2><button type="button" id="btn-close-daily" aria-label="Close">✕</button></div>
+      <p class="text-xs text-[#E0D1CC]">Put completed recipes into the queue using Add Recipe → Queue for Daily Post. The cloud scheduler can publish 2 or 3 per day at 9:00 AM India time, even when the app is closed, after Firebase Functions deployment.</p>
       <label class="flex items-center gap-2 text-sm"><input id="daily-enabled" type="checkbox" class="accent-yellow-500" /> Enable scheduled publishing</label>
       <label class="block text-sm">Publish per day
-        <select id="daily-count" class="mt-1 w-full rounded-lg bg-[#0A1931] border border-[#35517C] p-3"><option value="2">2 recipes</option><option value="3">3 recipes</option></select>
+        <select id="daily-count" class="mt-1 w-full rounded-lg bg-[#18090F] border border-[#78394B] p-3"><option value="2">2 recipes</option><option value="3">3 recipes</option></select>
       </label>
-      <div id="daily-status" class="text-xs text-[#B9CAE2]" aria-live="polite">Checking settings...</div>
-      <button id="btn-save-daily" type="button" class="w-full rounded-xl p-3 bg-[#F5B014] text-[#0A1931] font-bold">Save Daily Settings</button>
+      <div id="daily-status" class="text-xs text-[#E0C5BB]" aria-live="polite">Checking settings...</div>
+      <button id="btn-save-daily" type="button" class="w-full rounded-xl p-3 bg-[#EFD097] text-[#18090F] font-bold">Save Daily Settings</button>
       <p class="text-xs text-[#FCD38B]">Important: Saving here does not deploy the scheduler. The included Firebase backend must first be deployed by an authorized project owner. The scheduler publishes only recipes that you review and queue; it does not invent ingredients or nutrition.</p>
     </div>
   </div>
@@ -1064,8 +1107,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
         navGrid.classList.add('grid-cols-4');
         importLbl.classList.add('hidden');
         adminBtn.innerHTML = isReviewer
-          ? `<i data-lucide="log-out" class="w-3.5 h-3.5 text-[#F5B014]"></i><span>Reviewer (Logout)</span>`
-          : `<i data-lucide="lock" class="w-3.5 h-3.5 text-[#F5B014]"></i><span>Admin</span>`;
+          ? `<i data-lucide="log-out" class="w-3.5 h-3.5 text-[#EFD097]"></i><span>Reviewer (Logout)</span>`
+          : `<i data-lucide="lock" class="w-3.5 h-3.5 text-[#EFD097]"></i><span>Admin</span>`;
       }
       lucide.createIcons();
     }
@@ -1102,15 +1145,15 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const shopBtn = document.getElementById('bottom-shopping');
 
       [homeBtn, favBtn, searchBtn, shopBtn].forEach(b => {
-        b.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#9FB0C7] hover:text-white transition';
+        b.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition';
       });
 
       if (state.activeTab === 'shopping') {
-        shopBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#F5B014] transition';
+        shopBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition';
       } else if (state.favoritesOnly) {
-        favBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#F5B014] transition';
+        favBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition';
       } else {
-        homeBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#F5B014] transition';
+        homeBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition';
       }
     }
 
@@ -1221,7 +1264,7 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const seedBtn = document.getElementById('btn-seed-samples');
 
       if (!state.cloudLoaded) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-[#9FB0C7]">Loading live recipes...</div>`;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-[#C5ABA1]">Loading live recipes...</div>`;
         empty.classList.add('hidden');
         return;
       }
@@ -1245,8 +1288,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
       grid.innerHTML = list.map(r => {
         const imgHtml = r.image
-          ? `<button type="button" data-photo-id="${escapeHtml(r.id)}" aria-label="View full photo of ${escapeHtml(r.title)}" title="Tap to enlarge photo" class="chef-photo-trigger block w-full h-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5B014]"><img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" loading="lazy" class="w-full h-full object-cover object-center pointer-events-none" /></button>`
-          : `<div class="w-full h-full bg-[#182D52] flex items-center justify-center text-5xl">🍲</div>`;
+          ? `<button type="button" data-photo-id="${escapeHtml(r.id)}" aria-label="View full photo of ${escapeHtml(r.title)}" title="Tap to enlarge photo" class="chef-photo-trigger block w-full h-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#EFD097]"><img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" loading="lazy" class="w-full h-full object-cover object-center pointer-events-none" /></button>`
+          : `<div class="w-full h-full bg-[#4F1B2A] flex items-center justify-center text-5xl">🍲</div>`;
 
         const adminActionsHtml = state.isAdmin ? `
           <button data-edit-id="${r.id}" class="btn-edit chef-action bg-[#C2410C] hover:bg-[#9A3412]" title="Edit this recipe"><i data-lucide="pencil" class="w-3 h-3 inline-block"></i> Edit</button>
@@ -1254,24 +1297,24 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
         ` : '';
 
         return `
-          <article data-recipe-card="${escapeHtml(r.id)}" class="bg-[#112446] rounded-2xl overflow-hidden border-2 transition shadow-lg flex flex-col ${r.selectedForShop ? 'border-[#C89B3C]' : 'border-[#21385E]'}">
-            <div class="relative h-64 sm:h-72 bg-[#0D1D38] overflow-hidden">
+          <article data-recipe-card="${escapeHtml(r.id)}" class="bg-[#431422] rounded-2xl overflow-hidden border-2 transition shadow-lg flex flex-col ${r.selectedForShop ? 'border-[#C89B3C]' : 'border-[#5B2434]'}">
+            <div class="fl-hero relative h-64 sm:h-72 bg-[#360F1B] overflow-hidden">
               ${imgHtml}
               ${state.isAdmin && state.sort === 'manual' ? `<button type="button" data-reorder-id="${escapeHtml(r.id)}" class="chef-drag-handle absolute left-2 top-1/2 -translate-y-1/2 z-20" aria-label="Hold and drag to reorder ${escapeHtml(r.title)}" title="Hold six dots and drag recipe"><i data-lucide="grip-vertical" class="w-6 h-6 pointer-events-none"></i></button>` : ''}
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#121D30]/85 text-white">${escapeHtml(r.category)}</span>
-              ${r.videoUrl ? `<button type="button" data-view-id="${r.id}" data-focus-video="1" class="btn-view absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F5B014] hover:bg-[#E09F0D] text-[#0A1931] flex items-center gap-1 shadow cursor-pointer transition transform hover:scale-105"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> ${window.ChefRecipeMediaFill && window.ChefRecipeMediaFill.isVideoSearch(r.videoUrl) ? 'Find Video' : 'Video'}</button>` : ''}
-              <button data-fav-id="${r.id}" class="btn-fav absolute top-3 right-3 w-9 h-9 rounded-full bg-[#1E293B]/85 hover:scale-105 transition flex items-center justify-center">
+              
+              ${r.videoUrl ? `<button type="button" data-view-id="${r.id}" data-focus-video="1" class="btn-view absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EFD097] hover:bg-[#E09F0D] text-[#18090F] flex items-center gap-1 shadow cursor-pointer transition transform hover:scale-105"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> ${window.ChefRecipeMediaFill && window.ChefRecipeMediaFill.isVideoSearch(r.videoUrl) ? 'Find Video' : 'Video'}</button>` : ''}
+              <button aria-label="Favorite" aria-pressed="${!!r.favorite}" data-fav-id="${r.id}" class="btn-fav absolute top-3 right-3 w-9 h-9 rounded-full bg-[#3A1F27]/85 hover:scale-105 transition flex items-center justify-center">
                 <i data-lucide="heart" class="w-4 h-4 ${r.favorite ? 'fill-[#EF4444] text-[#EF4444]' : 'text-white'}"></i>
               </button>
             </div>
 
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
-              <div class="space-y-2.5">
+            <div class="fl-body p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+              <div class="space-y-2.5"><div class="fl-category">${escapeHtml(r.category)}</div>
                 <div class="flex items-start justify-between gap-2">
                   <h3 class="font-serif-display text-lg font-bold text-white leading-snug">${escapeHtml(r.title)}</h3>
                   ${renderDietBadge(r.dietType)}
                 </div>
-                <div class="flex items-center gap-4 text-xs text-[#94A3B8]">
+                <div class="fl-meta flex items-center gap-4 text-xs text-[#B69E96]">
                   <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${r.time} mins</span>
                   <span class="flex items-center gap-1"><i data-lucide="utensils" class="w-3.5 h-3.5"></i> ${r.servings} servings</span>
                 </div>
@@ -1280,27 +1323,29 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
               </div>
 
-              <div class="flex items-center gap-2 pt-1">
+              <div class="fl-social">
                 <button data-like-id="${r.id}" class="btn-like px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 ${
                   r.likedByMe
-                    ? 'bg-[#F5B014]/15 border-[#F5B014] text-[#F5B014]'
-                    : 'bg-[#0D1D38] hover:bg-[#182D52] border-[#284068] text-[#CBD5E1]'
+                    ? 'bg-[#EFD097]/15 border-[#EFD097] text-[#EFD097]'
+                    : 'bg-[#360F1B] hover:bg-[#4F1B2A] border-[#652B3C] text-[#E0D1CC]'
                 }">
-                  <i data-lucide="thumbs-up" class="w-3.5 h-3.5 ${r.likedByMe ? 'fill-[#F5B014]' : ''}"></i>
+                  <i data-lucide="thumbs-up" class="w-3.5 h-3.5 ${r.likedByMe ? 'fill-[#EFD097]' : ''}"></i>
                   <span>${r.likes || 0}</span>
                 </button>
-                <button data-comment-id="${r.id}" class="btn-comment px-3 py-1.5 rounded-xl bg-[#0D1D38] hover:bg-[#182D52] border border-[#284068] text-[#CBD5E1] text-xs font-semibold transition flex items-center gap-1.5">
+                <button data-comment-id="${r.id}" class="btn-comment px-3 py-1.5 rounded-xl bg-[#360F1B] hover:bg-[#4F1B2A] border border-[#652B3C] text-[#E0D1CC] text-xs font-semibold transition flex items-center gap-1.5">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                   <span>${(r.comments || []).length} Comment${(r.comments || []).length === 1 ? '' : 's'}</span>
                 </button>
+                <button data-share-id="${r.id}" class="btn-share bg-[#7E22CE] hover:bg-[#6B21A8]" title="Share full recipe"><i data-lucide="share-2" class="w-3 h-3 inline-block"></i> Share</button>
+                <button data-status-id="${r.id}" type="button" class="btn-status bg-[#B8862D] hover:bg-[#946819] text-[#2D0A14]" title="Share photo-only WhatsApp Status card"><i data-lucide="image" class="w-3 h-3 inline-block"></i> Status</button>
               </div>
 
-              <div class="pt-3 border-t border-[#1E3559] chef-card-actions" role="group" aria-label="Recipe actions — swipe horizontally for more buttons" tabindex="0">
-                <button data-shop-id="${r.id}" class="btn-toggle-shop chef-action ${r.selectedForShop ? 'bg-[#15803D] hover:bg-[#166534]' : 'bg-[#0F766E] hover:bg-[#115E59]'}" title="Add or remove from shopping list">${r.selectedForShop ? '✓ In List' : '+ Add to List'}</button>
-                <button data-view-id="${r.id}" class="btn-view chef-action bg-[#1D4ED8] hover:bg-[#1E40AF]" title="View recipe"><i data-lucide="eye" class="w-3 h-3 inline-block"></i> View</button>
+              <div class="pt-3 border-t border-[#562131] chef-card-actions" role="group" aria-label="Recipe actions" tabindex="0">
+                <button aria-pressed="${!!r.selectedForShop}" data-shop-id="${r.id}" class="btn-toggle-shop chef-action ${r.selectedForShop ? 'bg-[#15803D] hover:bg-[#166534]' : 'bg-[#0F766E] hover:bg-[#115E59]'}" title="Add or remove from shopping list"><i data-lucide="shopping-basket"></i>${r.selectedForShop ? '✓ In List' : 'Add to List'}</button>
+                <button data-view-id="${r.id}" class="btn-view chef-action bg-[#C92C5A] hover:bg-[#A8254C]" title="View recipe"><i data-lucide="book-open" class="w-3 h-3 inline-block"></i> View Recipe</button>
                 ${adminActionsHtml}
-                <button data-share-id="${r.id}" class="btn-share chef-action bg-[#7E22CE] hover:bg-[#6B21A8]" title="Share full recipe"><i data-lucide="share-2" class="w-3 h-3 inline-block"></i> Share</button>
-                <button data-status-id="${r.id}" type="button" class="btn-status chef-action bg-[#B8862D] hover:bg-[#946819] text-[#08182F]" title="Share photo-only WhatsApp Status card"><i data-lucide="image" class="w-3 h-3 inline-block"></i> Status Card</button>
+
+
               </div>
             </div>
           </article>
@@ -1401,7 +1446,7 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const box=document.getElementById('shopping-grouped'); const selected=state.recipes.filter(r=>r.selectedForShop);
       if(!selected.length){box.classList.add('hidden');return;}
       const items=consolidatedShopping(); box.classList.remove('hidden');
-      box.innerHTML=`<div class="flex justify-between items-center gap-2"><strong class="text-sm text-[#5EEAD4]">Combined Shopping List (${items.length} items)</strong><span class="text-[11px] text-[#9FB0C7]">Similar units added</span></div><p class="text-[11px] text-[#9FB0C7]">Approximate totals; check sizes, prep and ingredients before buying.</p><div class="grid sm:grid-cols-2 gap-1.5">${items.map(x=>`<div class="text-xs text-[#E2E8F0]">• ${escapeHtml(x)}</div>`).join('')}</div>`;
+      box.innerHTML=`<div class="flex justify-between items-center gap-2"><strong class="text-sm text-[#5EEAD4]">Combined Shopping List (${items.length} items)</strong><span class="text-[11px] text-[#C5ABA1]">Similar units added</span></div><p class="text-[11px] text-[#C5ABA1]">Approximate totals; check sizes, prep and ingredients before buying.</p><div class="grid sm:grid-cols-2 gap-1.5">${items.map(x=>`<div class="text-xs text-[#EFE6E3]">• ${escapeHtml(x)}</div>`).join('')}</div>`;
     }
 
     function renderShopping() {
@@ -1425,10 +1470,10 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
         return `
           <li class="py-3 flex items-center justify-between gap-3">
             <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
-              <input type="checkbox" data-key="${escapeHtml(item.key)}" ${checked ? 'checked' : ''} class="shop-item-check w-4 h-4 rounded border-[#2C4775] bg-[#0D1D38] text-[#199B58]" />
+              <input type="checkbox" data-key="${escapeHtml(item.key)}" ${checked ? 'checked' : ''} class="shop-item-check w-4 h-4 rounded border-[#713043] bg-[#360F1B] text-[#199B58]" />
               <div class="min-w-0">
-                <p class="text-sm truncate ${checked ? 'line-through text-[#64748B]' : 'text-white'}">${escapeHtml(item.text)}</p>
-                <p class="text-[11px] text-[#7C8EA8]">${escapeHtml(item.source)}</p>
+                <p class="text-sm truncate ${checked ? 'line-through text-[#896670]' : 'text-white'}">${escapeHtml(item.text)}</p>
+                <p class="text-[11px] text-[#A6897E]">${escapeHtml(item.source)}</p>
               </div>
             </label>
             ${item.isCustom ? `<button data-custom-idx="${item.customIdx}" class="btn-del-custom text-xs text-[#F47286] hover:underline px-2">Remove</button>` : ''}
@@ -1454,8 +1499,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
       if (ytId) {
         return `
-          <div id="view-video-section" class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-3 space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#F5B014] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
+          <div id="view-video-section" class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-3 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#EFD097] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
             <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black">
               <iframe src="https://www.youtube.com/embed/${ytId}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
@@ -1465,8 +1510,8 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
       if (driveMatch) {
         return `
-          <div class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-3 space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#F5B014] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
+          <div class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-3 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#EFD097] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
             <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black">
               <iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" class="w-full h-full" allow="autoplay" allowfullscreen></iframe>
             </div>
@@ -1475,17 +1520,17 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
 
       if (/\.(mp4|webm|mov)(\?.*)?$/i.test(trimmed)) {
         return `
-          <div class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-3 space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#F5B014] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
+          <div class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-3 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#EFD097] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> Recipe Video</h3>
             <video controls playsinline class="w-full rounded-lg max-h-80 bg-black" src="${escapeHtml(trimmed)}"></video>
           </div>`;
       }
 
       const isSearch = window.ChefRecipeMediaFill && window.ChefRecipeMediaFill.isVideoSearch(trimmed);
       return `
-        <div id="view-video-section" class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-3.5 flex items-center justify-between gap-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#F5B014] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> ${isSearch ? 'Recipe Video Search' : 'Recipe Video'}</span>
-          <a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#F5B014] text-[#0A1931] text-xs font-bold">${isSearch ? 'Find recipe videos' : 'Watch Video'} &rarr;</a>
+        <div id="view-video-section" class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-3.5 flex items-center justify-between gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#EFD097] flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4"></i> ${isSearch ? 'Recipe Video Search' : 'Recipe Video'}</span>
+          <a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#EFD097] text-[#18090F] text-xs font-bold">${isSearch ? 'Find recipe videos' : 'Watch Video'} &rarr;</a>
         </div>`;
     }
 
@@ -1508,7 +1553,7 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const win=window.open('','_blank');
       if(!win){showToast('Enable pop-ups to print or save PDF');return;}
       win.document.open();
-      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;color:#172033;max-width:850px;margin:30px auto;padding:15px}h1{color:#815c12}h2{margin-top:25px}li{padding:4px 0}figure{max-width:360px}img{width:100%;max-height:260px;object-fit:contain}.muted{color:#637083}.meta{border-bottom:1px solid #ccd;padding-bottom:12px}@media print{body{margin:0;max-width:none}}</style></head><body>${body}</body></html>`);
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;color:#321820;max-width:850px;margin:30px auto;padding:15px}h1{color:#815c12}h2{margin-top:25px}li{padding:4px 0}figure{max-width:360px}img{width:100%;max-height:260px;object-fit:contain}.muted{color:#81656D}.meta{border-bottom:1px solid #ccd;padding-bottom:12px}@media print{body{margin:0;max-width:none}}</style></head><body>${body}</body></html>`);
       win.document.close();
       win.focus();
       setTimeout(()=>{try {if(!win.closed)win.print();}catch(_){}},900);
@@ -1533,44 +1578,44 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       state.viewingRecipeId = id;
       const imgHtml = r.image
         ? `<img src="${r.image}" alt="${escapeHtml(r.title)}" class="w-full h-72 sm:h-80 object-cover object-center" />`
-        : `<div class="w-full h-64 sm:h-72 bg-[#182D52] flex items-center justify-center text-6xl">🍲</div>`;
+        : `<div class="w-full h-64 sm:h-72 bg-[#4F1B2A] flex items-center justify-center text-6xl">🍲</div>`;
 
       document.getElementById('modal-view-content').innerHTML = `
         <div class="relative">
           ${imgHtml}
-          <button id="btn-close-view" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0A1931]/85 text-white flex items-center justify-center">
+          <button id="btn-close-view" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#18090F]/85 text-white flex items-center justify-center">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
-          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-[#0A1931]/85 text-white">${escapeHtml(r.category)}</span>
+          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-[#18090F]/85 text-white">${escapeHtml(r.category)}</span>
         </div>
         <div class="p-5 sm:p-6 space-y-5">
-          ${r.imageSource && /^https:\/\//i.test(r.imageSource) ? `<a href="${escapeHtml(r.imageSource)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9FB0C7] underline">Photo credit: ${escapeHtml(r.imageCredit || 'Wikimedia Commons')} (license and source)</a>` : ''}
+          ${r.imageSource && /^https:\/\//i.test(r.imageSource) ? `<a href="${escapeHtml(r.imageSource)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#C5ABA1] underline">Photo credit: ${escapeHtml(r.imageCredit || 'Wikimedia Commons')} (license and source)</a>` : ''}
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 class="font-serif-display text-2xl font-bold text-[#F5B014]">${escapeHtml(r.title)}</h2>
+              <h2 class="font-serif-display text-2xl font-bold text-[#EFD097]">${escapeHtml(r.title)}</h2>
               ${renderDietBadge(r.dietType)}
             </div>
-            <div class="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#9FB0C7]">
+            <div class="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#C5ABA1]">
               <span>⏱ ${r.time} mins</span>
               <span>🍽 ${r.servings} servings</span>
-              <span class="text-[#9FB0C7]">Nutrition per original portion</span>
+              <span class="text-[#C5ABA1]">Nutrition per original portion</span>
             </div>
             <div class="mt-3">${renderNutritionTiles(r,true)}</div>
             <div class="mt-3 flex items-center gap-2.5 flex-wrap">
               <button data-like-id="${r.id}" class="btn-view-like px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 ${
                 r.likedByMe
-                  ? 'bg-[#F5B014]/15 border-[#F5B014] text-[#F5B014]'
-                  : 'bg-[#0D1D38] hover:bg-[#182D52] border-[#284068] text-[#CBD5E1]'
+                  ? 'bg-[#EFD097]/15 border-[#EFD097] text-[#EFD097]'
+                  : 'bg-[#360F1B] hover:bg-[#4F1B2A] border-[#652B3C] text-[#E0D1CC]'
               }">
-                <i data-lucide="thumbs-up" class="w-3.5 h-3.5 ${r.likedByMe ? 'fill-[#F5B014]' : ''}"></i>
+                <i data-lucide="thumbs-up" class="w-3.5 h-3.5 ${r.likedByMe ? 'fill-[#EFD097]' : ''}"></i>
                 <span>Like (${r.likes || 0})</span>
               </button>
-              <button data-comment-id="${r.id}" class="btn-view-comment px-3.5 py-1.5 rounded-xl bg-[#0D1D38] hover:bg-[#182D52] border border-[#284068] text-[#CBD5E1] text-xs font-semibold transition flex items-center gap-1.5">
+              <button data-comment-id="${r.id}" class="btn-view-comment px-3.5 py-1.5 rounded-xl bg-[#360F1B] hover:bg-[#4F1B2A] border border-[#652B3C] text-[#E0D1CC] text-xs font-semibold transition flex items-center gap-1.5">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                 <span>Comments (${(r.comments || []).length})</span>
               </button>
               <button id="btn-print-recipe" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#155E75] text-white text-xs font-semibold transition flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
-              <button data-share-id="${r.id}" class="btn-view-share px-3.5 py-1.5 rounded-xl bg-[#0D1D38] hover:bg-[#182D52] border border-[#284068] text-[#F5B014] text-xs font-semibold transition flex items-center gap-1.5">
+              <button data-share-id="${r.id}" class="btn-view-share px-3.5 py-1.5 rounded-xl bg-[#360F1B] hover:bg-[#4F1B2A] border border-[#652B3C] text-[#EFD097] text-xs font-semibold transition flex items-center gap-1.5">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                 <span>Share</span>
               </button>
@@ -1579,24 +1624,24 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
           </div>
 
           ${renderVideoEmbed(r.videoUrl)}
-          <div class="rounded-xl bg-[#0D1D38] border border-[#315B75] p-4 space-y-2">
+          <div class="rounded-xl bg-[#360F1B] border border-[#723446] p-4 space-y-2">
             <label for="portion-target" class="flex flex-wrap gap-2 items-center text-sm text-[#A7F3D0] font-bold"><i data-lucide="scale" class="w-4 h-4"></i> Portion Calculator — Servings
-              <input id="portion-target" type="number" min="1" max="10000" value="${Math.max(1,Number(r.servings)||1)}" class="w-24 px-2 py-1 rounded-lg bg-[#112446] border border-[#2C4775] text-white text-sm" />
+              <input id="portion-target" type="number" min="1" max="10000" value="${Math.max(1,Number(r.servings)||1)}" class="w-24 px-2 py-1 rounded-lg bg-[#431422] border border-[#713043] text-white text-sm" />
             </label>
-            <p class="text-xs text-[#9FB0C7]">Ingredient quantities scale from ${r.servings} serving(s). Check salt, spices and non-numeric units.</p>
+            <p class="text-xs text-[#C5ABA1]">Ingredient quantities scale from ${r.servings} serving(s). Check salt, spices and non-numeric units.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-4 space-y-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#F5B014]">Ingredients</h3>
-              <ul id="portion-ingredients-list" class="space-y-1.5 text-sm text-[#E2E8F0]">
+            <div class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-4 space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#EFD097]">Ingredients</h3>
+              <ul id="portion-ingredients-list" class="space-y-1.5 text-sm text-[#EFE6E3]">
                 ${(r.ingredients || []).map(i => `<li>• ${escapeHtml(i)}</li>`).join('')}
               </ul>
             </div>
-            <div class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-4 space-y-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#F5B014]">Instructions</h3>
-              <ol class="space-y-2 text-sm text-[#E2E8F0]">
-                ${(r.steps || []).map((s, idx) => `<li><strong class="text-[#F5B014]">${idx + 1}.</strong> ${escapeHtml(s)}</li>`).join('')}
+            <div class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-4 space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#EFD097]">Instructions</h3>
+              <ol class="space-y-2 text-sm text-[#EFE6E3]">
+                ${(r.steps || []).map((s, idx) => `<li><strong class="text-[#EFD097]">${idx + 1}.</strong> ${escapeHtml(s)}</li>`).join('')}
               </ol>
             </div>
           </div>
@@ -1639,22 +1684,22 @@ html.fl-popup-locked body{position:fixed!important;top:var(--fl-popup-y)!importa
       const listEl = document.getElementById('comments-list');
 
       if (comments.length === 0) {
-        listEl.innerHTML = `<div class="py-8 text-center text-sm text-[#9FB0C7]">No comments yet. Be the first to share your review!</div>`;
+        listEl.innerHTML = `<div class="py-8 text-center text-sm text-[#C5ABA1]">No comments yet. Be the first to share your review!</div>`;
         return;
       }
 
       listEl.innerHTML = comments.map(c => `
-        <div class="bg-[#0D1D38] border border-[#21385E] rounded-xl p-3.5 space-y-1.5">
+        <div class="bg-[#360F1B] border border-[#5B2434] rounded-xl p-3.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[#F5B014]/20 text-[#F5B014] text-xs font-bold flex items-center justify-center">${escapeHtml((c.author || 'V')[0].toUpperCase())}</span>
+              <span class="w-6 h-6 rounded-full bg-[#EFD097]/20 text-[#EFD097] text-xs font-bold flex items-center justify-center">${escapeHtml((c.author || 'V')[0].toUpperCase())}</span>
               <span class="text-xs font-bold text-white">${escapeHtml(c.author || 'Viewer')}</span>
-              <span class="text-[11px] text-[#7C8EA8]">• ${escapeHtml(c.time || 'Just now')}</span>
+              <span class="text-[11px] text-[#A6897E]">• ${escapeHtml(c.time || 'Just now')}</span>
             </div>
             ${state.isAdmin ? `<button data-del-cid="${c.id}" class="btn-del-comment text-[11px] text-[#F47286] hover:underline">Delete</button>` : ''}
           </div>
-          ${c.rating ? `<p class="text-[#F5B014] text-sm">${"★".repeat(Math.min(5,Math.max(1,Number(c.rating))))}${"☆".repeat(5-Math.min(5,Math.max(1,Number(c.rating))))}</p>` : ""}
-          <p class="text-sm text-[#E2E8F0] leading-relaxed">${escapeHtml(c.text)}</p>
+          ${c.rating ? `<p class="text-[#EFD097] text-sm">${"★".repeat(Math.min(5,Math.max(1,Number(c.rating))))}${"☆".repeat(5-Math.min(5,Math.max(1,Number(c.rating))))}</p>` : ""}
+          <p class="text-sm text-[#EFE6E3] leading-relaxed">${escapeHtml(c.text)}</p>
         </div>
       `).join('');
     }

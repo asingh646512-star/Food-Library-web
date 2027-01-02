@@ -17,14 +17,14 @@
       bottom: max(78px, env(safe-area-inset-bottom, 0px) + 78px);
       margin: 0 auto; max-width: 520px; padding: 13px 14px;
       border: 1px solid #d6aa55; border-radius: 16px;
-      background: #102441; color: #fff6e6; box-shadow: 0 18px 46px rgba(0,0,0,.62);
+      background: #3F121F; color: #fff6e6; box-shadow: 0 18px 46px rgba(0,0,0,.62);
       font: 14px/1.45 system-ui, sans-serif; }
     #chef-update-banner[hidden] { display: none !important; }
     .chef-update-title { font-size: 15px; color: #ffcc63; font-weight: 800; margin-bottom: 4px; }
     .chef-update-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chef-update-actions button { border: 1px solid #b88e45; padding: 9px 13px; border-radius: 10px;
-      background: #142f52; color: #fbe6b2; font: 700 13px system-ui; cursor: pointer; }
-    #chef-update-accept { background: #f5b829; color: #13233b; border-color: #f5b829; }
+      background: #4F1728; color: #fbe6b2; font: 700 13px system-ui; cursor: pointer; }
+    #chef-update-accept { background: #f5b829; color: #391520; border-color: #f5b829; }
     @media (prefers-reduced-motion: no-preference) { #chef-update-banner { animation: chef-update-in .18s ease-out; } }
     @keyframes chef-update-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
   `;
