@@ -25,6 +25,7 @@ const aliases=foods.flatMap((names,i)=>names.split('|').map(n=>[n,i])).sort((a,b
 function matchFood(line){
  const words=' '+String(line).toLowerCase().replace(/[^a-z\u0900-\u097f]+/g,' ').trim()+' ';
  if(/stock|broth|extract|essence|peanut butter|coconut milk|coconut oil|ginger powder|garlic powder|onion powder|rice flour|corn flour|cornflour|cornstarch|chilli powder|chili powder|cocoa powder|coriander powder|cumin powder|baking powder|baking soda|ice cream/.test(words))return;
+ if(words.includes(' unsalted butter ')||words.includes(' salted butter '))return 1;
  if(words.includes(' potatoes '))return 21;
  if(words.includes(' tomatoes '))return 2;
  if(words.includes(' cottage cheese '))return 0;
@@ -36,13 +37,13 @@ function stack(lines,r){
  const link=custom.get(String(label).trim());
  const k=matchFood(label);
  let art='';
- if(link&&/^https:\/\/[^\s]+$/i.test(link))art='<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(link)+'" alt="" onerror="this.closest(\'.tier\').hidden=true">';
+ if(link&&/^https:\/\/[^\s]+$/i.test(link))art='<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(link)+'" alt="" onerror="this.replaceWith(document.createTextNode(\'Photo unavailable\'))">';
  else if(k!=null){
  const i=k%36;
  const y=(k<36?[1.7,21.6,41.4,60.6,79.8,99.7]:[1.5,21.8,40.9,60.1,79.9,99.7])[Math.floor(i/6)];
  art='<i class="crop sheet'+(k<36?'A':'B')+'" style="background-position:'+((i%6)*20)+'% '+y+'%"></i>';
  }
- return art?'<div class="tier"><span>'+esc(label)+'</span><b aria-hidden="true">'+art+'</b></div>':'';
+ return '<div class="tier"><span>'+esc(label)+'</span><b aria-hidden="true">'+(art||'<small class="missing-photo">Photo not added</small>')+'</b></div>';
  }).join('');
  return tiers?'<div class="tower">'+tiers+'<div class="stand"></div></div>':'';
 }
@@ -57,7 +58,7 @@ function render(){
  step=Math.min(step,Math.max(0,steps.length-1));
  const title='<h2>'+esc(r.title)+'</h2>';
  const pos=rows.indexOf(r);
- const photo=(x,cl)=>x.image?'<img decoding="async" class="'+cl+'" fetchpriority="'+(cl==='mainDish'?'high':'low')+'" src="'+esc(x.image)+'" alt="'+esc(x.title)+'">':'<span class="'+cl+'">🍲</span>';
+ const photo=(x,cl)=>(x.heroImage||x.image)?'<img decoding="async" class="'+cl+'" fetchpriority="'+(cl==='mainDish'?'high':'low')+'" src="'+esc(x.heroImage||x.image)+'" alt="'+esc(x.title)+'">':'<span class="'+cl+'">🍲</span>';
  const sides=rows.length>1?photo(rows[(pos+rows.length-1)%rows.length],'preview leftDish')+photo(rows[(pos+1)%rows.length],'preview rightDish'):'';
  const image=special?'<div class="art '+(dish?(rows.length===1?'plate solo':'plate'):'layers')+'" role="img" aria-label="'+(dish?'Paneer tikka':'Paneer, bell pepper and red onion')+'"></div>':dish?'<div class="showcase">'+sides+'<div class="stand"></div>'+photo(r,'mainDish')+'</div>':stack(ings,r);
  const tabs='<div class="switch">'+['Dish','Ingredients'].map(m=>btn(m,m,'aria-pressed="'+(mode===m)+'"')).join('')+'</div>';
@@ -74,7 +75,7 @@ window.plumUpdate=rows=>{
  list=rows;
  if(!root){
  root=document.getElementById('plum');grid=document.getElementById('recipe-grid');
- let pending=false; const redraw=()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;render()})}}; new MutationObserver(redraw).observe(grid,{childList:true});
+ let pending=false; const redraw=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render()})}}; new MutationObserver(redraw).observe(grid,{childList:true});
  new MutationObserver(ms=>{if(ms.some(m=>m.target.hasAttribute('data-recipe-card')))redraw()}).observe(grid,{subtree:true,attributes:true,attributeFilter:['style']});
  let start;
  root.ontouchstart=e=>{start=e.target.closest('.stage')?e.touches[0]:null};

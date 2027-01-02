@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chef-amit-food-library-plum-20270102-v5';
+const CACHE_NAME = 'chef-amit-food-library-plum-20270102-v6';
 const ASSETS = [
   './pantry-a.webp','./pantry-b.webp','./tikka0.webp','./plum.js','./plum.webp','./plum.css',
   './',
