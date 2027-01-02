@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chef-amit-food-library-stone-20270102-v2';
+const CACHE_NAME = 'chef-amit-food-library-float-20270102-v2';
 const ASSETS = [
   './',
   './index.html',
