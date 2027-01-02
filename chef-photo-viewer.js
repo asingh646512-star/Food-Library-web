@@ -7,7 +7,7 @@
   .chef-photo-lightbox.is-open{display:flex}
   .chef-photo-lightbox img{max-width:100%;max-height:calc(100dvh - 180px);object-fit:contain;border-radius:10px;box-shadow:0 10px 45px #0008;transition:transform .15s;touch-action:none}
   .chef-photo-lightbox.zoomed img{cursor:zoom-out}
-  .chef-photo-lightbox .chef-photo-close,.chef-photo-lightbox .chef-photo-zoom{position:absolute;top:15px;border:1px solid #896670;background:#401723;color:white;border-radius:12px;padding:10px 16px;font:bold 15px system-ui;cursor:pointer}
+  .chef-photo-lightbox .chef-photo-close,.chef-photo-lightbox .chef-photo-zoom{position:absolute;top:15px;border:1px solid #64748b;background:#152942;color:white;border-radius:12px;padding:10px 16px;font:bold 15px system-ui;cursor:pointer}
   .chef-photo-lightbox .chef-photo-close{right:15px}.chef-photo-lightbox .chef-photo-zoom{left:15px}
   .chef-photo-lightbox figcaption{font:600 15px/1.4 system-ui;text-align:center;max-width:90%;margin-top:14px}
   body.chef-photo-lock{overflow:hidden}
