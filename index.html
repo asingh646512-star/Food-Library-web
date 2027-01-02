@@ -409,14 +409,6 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
     <!-- VIEW: RECIPES -->
     <section id="view-recipes" class="space-y-5">
       <!-- Search always spans the page above Cooking Tools / Smart Features. -->
-      <div id="chef-search-top" class="chef-full-search" role="search" aria-label="Search recipes">
-        <label for="search-input" class="sr-only">SEARCH RECIPES</label>
-        <div class="chef-search-shell flex items-center gap-2 min-w-0 rounded-2xl px-3 py-1.5">
-          <i data-lucide="search" class="w-[18px] h-[18px] text-[#EFD097] shrink-0" aria-hidden="true"></i>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Search your recipes..." class="chef-search-input flex-1 min-w-0 bg-transparent text-sm text-white placeholder-[#B29185] outline-none border-0 py-2.5" />
-          <button id="btn-voice-search" type="button" title="Speak recipe name (browser support required)" aria-label="Voice search" class="chef-voice-button shrink-0 rounded-xl px-3 py-2.5 flex items-center justify-center text-xs font-bold"><i data-lucide="mic" class="w-4 h-4"></i></button>
-        </div>
-      </div>
       <div class="chef-quick-tools" id="chef-quick-tools" aria-label="Kitchen features">
         <div id="chef-tools-slot" aria-label="Cooking tools area"></div>
         <div id="chef-v12-slot" aria-label="Smart features area"></div>
@@ -453,6 +445,15 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
         </div>
       </div>
 
+      <div id="recipe-search" hidden style="scroll-margin-top:12px" class="chef-full-search" role="search" aria-label="Search recipes">
+        <label for="search-input" class="sr-only">SEARCH RECIPES</label>
+        <div class="chef-search-shell flex items-center gap-2 min-w-0 rounded-2xl px-3 py-1.5">
+          <i data-lucide="search" class="w-[18px] h-[18px] text-[#EFD097] shrink-0" aria-hidden="true"></i>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Search your recipes..." class="chef-search-input flex-1 min-w-0 bg-transparent text-sm text-white placeholder-[#B29185] outline-none border-0 py-2.5" />
+          <button id="btn-voice-search" type="button" title="Speak recipe name (browser support required)" aria-label="Voice search" class="chef-voice-button shrink-0 rounded-xl px-3 py-2.5 flex items-center justify-center text-xs font-bold"><i data-lucide="mic" class="w-4 h-4"></i></button>
+          <button type="button" id="close-search" aria-label="Close search and clear results" style="width:40px;height:40px;color:#efd097;font-size:24px">×</button>
+        </div>
+      </div>
       <!-- Recipe Cards Grid -->
       <div id="recipe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Rendered by JS -->
@@ -726,7 +727,7 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
         <span class="text-[11px] font-bold text-[#EFD097] mt-0.5">Add Recipe</span>
       </button>
 
-      <button id="bottom-search" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition">
+      <button id="bottom-search" aria-controls="recipe-search" aria-expanded="false" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#C5ABA1] hover:text-white transition">
         <i data-lucide="search" class="w-5 h-5"></i>
         <span class="text-[11px] font-semibold">Search</span>
       </button>
@@ -1150,6 +1151,8 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
 
       if (state.activeTab === 'shopping') {
         shopBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition';
+      } else if (!document.getElementById('recipe-search').hidden) {
+        searchBtn.className = homeBtn.className.replace('#C5ABA1','#EFD097');
       } else if (state.favoritesOnly) {
         favBtn.className = 'bottom-nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl text-[#EFD097] transition';
       } else {
@@ -1482,7 +1485,15 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
       }).join('');
     }
 
+    function hideRecipeSearch() {
+      document.getElementById('recipe-search').hidden = true;
+      document.getElementById('bottom-search').setAttribute('aria-expanded','false');
+      document.getElementById('search-input').value = '';
+      state.search = '';
+    }
+
     function switchTab(tab) {
+      if (tab !== 'recipes' || state.favoritesOnly) hideRecipeSearch();
       state.activeTab = tab;
       document.getElementById('view-recipes').classList.toggle('hidden', tab !== 'recipes');
       document.getElementById('view-shopping').classList.toggle('hidden', tab !== 'shopping');
@@ -2060,6 +2071,7 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
       });
 
       document.getElementById('bottom-home').addEventListener('click', () => {
+        hideRecipeSearch();
         state.favoritesOnly = false;
         switchTab('recipes');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2070,12 +2082,26 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       document.getElementById('bottom-add').addEventListener('click', () => openFormModal());
-      document.getElementById('bottom-search').addEventListener('click', () => {
+      const searchPanel = document.getElementById('recipe-search');
+      const searchField = document.getElementById('search-input');
+      const searchButton = document.getElementById('bottom-search');
+      function closeSearch() {
+        hideRecipeSearch();
+        renderRecipes();
+        searchButton.focus({preventScroll:true});
+      }
+      document.getElementById('close-search').addEventListener('click', closeSearch);
+      searchPanel.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); closeSearch(); }
+        if (e.key === 'Enter' && e.target === searchField) searchField.blur();
+      });
+      searchButton.addEventListener('click', () => {
         state.favoritesOnly = false;
+        searchPanel.hidden = false;
+        searchButton.setAttribute('aria-expanded','true');
         switchTab('recipes');
-        const inp = document.getElementById('search-input');
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => inp.focus(), 200);
+        searchField.focus({preventScroll:true});
+        searchPanel.scrollIntoView({block:'start'});
       });
       document.getElementById('bottom-shopping').addEventListener('click', () => {
         switchTab('shopping');
@@ -2098,7 +2124,7 @@ body .chef-nutri-value{font:700 clamp(12px,3.7cqw,16px)/1.6 system-ui;margin:20p
         const mic=document.getElementById('btn-voice-search');const recognizer=new Recognition();
         recognizer.lang='en-IN';recognizer.interimResults=false;recognizer.maxAlternatives=1;
         mic.setAttribute('aria-busy','true');mic.classList.add('animate-pulse');
-        recognizer.onresult=(ev)=>{const phrase=ev.results[0][0].transcript.trim();state.search=phrase;state.favoritesOnly=false;document.getElementById('search-input').value=phrase;switchTab('recipes');showToast('Searching: '+phrase);};
+        recognizer.onresult=(ev)=>{if(searchPanel.hidden)return;const phrase=ev.results[0][0].transcript.trim();state.search=phrase;state.favoritesOnly=false;document.getElementById('search-input').value=phrase;switchTab('recipes');showToast('Searching: '+phrase);};
         recognizer.onerror=()=>showToast('Microphone unavailable or permission denied');
         recognizer.onend=()=>{mic.removeAttribute('aria-busy');mic.classList.remove('animate-pulse');};
         try{recognizer.start();}catch(_){showToast('Could not start voice search');}
